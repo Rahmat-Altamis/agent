@@ -3,10 +3,7 @@
     "codetobeinputted":[""],
     "codetype":[""],
     "codename": [""],
-    "codemany": ,
-    "terminalyorno": ,
-    "terminaloptional":[""],
-
-
-
+    "codemany":0,
+    "terminalyorno":0,
+    "terminaloptional":[""]
 }

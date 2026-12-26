@@ -1,7 +1,10 @@
 {
     "response":"",
     "codetobeinputted":"",
+    "codetype":"",
     "codename": "",
     "codemany": "",
+    "terminalyorno": "",
     "terminaloptional":""
+
 }

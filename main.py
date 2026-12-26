@@ -49,12 +49,18 @@ def response(ussrtext):
 
         return response, tokenin, tokencomp,tokentt
 
-                   
-
+    cdname= rsponse.choices[0].message.content.codename
     duamd = rsponse.choices[0].message.content.codetobeinputted
 
+    for i in range(rsponse.choices[0].message.content.codemany + 1):
+        svble = duamd["codetobeinputted"]
+        nmes = cdname["codename"]
+
+        with open({nmes[i]}, "w") as fil:
+            fil.write(svble.strip())               
 
 
 
 
-    return response
+
+    return response, tokenin, tokencomp,tokentt

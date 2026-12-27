@@ -10,7 +10,7 @@ from pathlib import Path
 
 servicekey = json.load(open("key.json"))
 template = json.load(open("prompt.json"))
-
+ussrpath= servicekey["pathes"] 
 key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
 
@@ -38,7 +38,7 @@ def responseais(ussrtext):
     tokentt = response.usage.total_tokens
     codess = data["codetobeinputted"]
     names = data["codename"]
-    []
+    types = data["codetype"]
 
     if data["terminalyorno"] > 2:
             process = subprocess.run(term,
@@ -49,29 +49,18 @@ def responseais(ussrtext):
             with open("logses.json", "w", encoding="utf-8") as logss:
                 json.dump(result, logss, indent=4)
 
+         
 
-    if data["codemany"] < 1.1:
-        printables = data["codetobeinputted"]
-        savables = data["codetobeinputted"]
+    for ame, cod, tipesss in zip(names, codess, types):
 
-        cleannm = Path(data["codename"]).name
-
-        with open(cleannm, "w") as fll:
-            fll.write(savables.strip())
-
-            
-
-        return rspnse, tokenin, tokencomp,tokentt
-
-    cdname= response.choices[0].message.content.codename
-    duamd = response.choices[0].message.content.codetobeinputted
-
-    for i in range(response.choices[0].message.content.codemany ):
-        svble = duamd[i]
-        nmes = cdname[i]
-
-        with open(nmes, "w") as fil:
-            fil.write(svble.strip())               
+        pathes = Path(ussrpath)/Path(ame).resolve()
+        pathes.parent.mkdir(parents=True, exist_ok=True)
+        with open(pathes, "w", encoding="utf-8") as fff:
+             fff.write(cod.strip())
+    
+        
+         
+         
 
 
 

@@ -50,14 +50,20 @@ def responseais(ussrtext):
                 json.dump(result, logss, indent=4)
 
          
+    workspace = (Path(__file__).parent / ussrpath).resolve()
+    workspace.mkdir(parents=True, exist_ok=True)
 
-    for ame, cod, tipesss in zip(names, codess, types):
+    for ame, cod, tipesss in zip(names, codess, types, strict=True):
 
-        pathes = Path(ussrpath)/Path(ame).resolve()
-        pathes.parent.mkdir(parents=True, exist_ok=True)
-        with open(pathes, "w", encoding="utf-8") as fff:
-             fff.write(cod.strip())
-    
+        pathes = (workspace / ame).resolve()
+
+        if not pathes.is_relative_to(workspace):
+            raise ValueError("Invalid file path")
+
+    pathes.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(pathes, "w", encoding="utf-8") as fff:
+        fff.write(cod.strip())
         
          
          

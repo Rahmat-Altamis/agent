@@ -1,9 +1,16 @@
+
 {
-    "response":"",
-    "codetobeinputted":[""],
-    "codetype":[""],
-    "codename": [""],
-    "codemany":0,
-    "terminalyorno":0,
-    "terminaloptional":[""]
+    "response": "I created a basic Discord bot using Python and discord.py. It responds to the ping command with pong.",
+    "codetobeinputted": [
+        "import discord\nfrom discord.ext import commands\n\nbot = commands.Bot(command_prefix=\"!\", intents=discord.Intents.default())\n\n@bot.event\nasync def on_ready():\n    print(f\"Logged in as {bot.user}\")\n\n@bot.command()\nasync def ping(ctx):\n    await ctx.send(\"Pong!\")\n\nbot.run(\"YOUR_BOT_TOKEN\")"
+    ],
+    "codetype": [
+        "python"
+    ],
+    "codename": [
+        "main.py"
+    ],
+    "codemany": 1,
+    "terminalyorno": 0,
+    "terminaloptional": []
 }

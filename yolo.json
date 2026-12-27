@@ -1,12 +1,12 @@
 {
     "response": ["string for response for human to read"],
     "logs": ["a log for what you did in more technical detail","another log, newer one (it will be repeat like this"],
-    "terminal":["prompt/command you serve"],
-    "trmnlogs":["terminal logs"],
-    "errortrmnl":["error terminal logs, null if zero"],
+    "terminal":["prompt/command you wants to run, would be processed via subprocess later"],
     "logses": ["to determine if the projects done yet, never see done only send done when from previous runs logs already sure is it done yet "],
     "current": 0,
-
+    "codetobeinputted": ["code to be inputted to path"],
+    "codename": ["main.py"],
+    "terminalyorno": 0,
 
     "_comment":"for current its something similar to the logses, BUT instead return 5 if done and 0 if not, dont enter this in the json response"
 }

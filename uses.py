@@ -4,9 +4,7 @@ from main import yolo
 import pathlib
 from pathlib import Path
 
-
-def session(prompt):
-    def dbsession(fth: str) -> Path:
+def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
         suff = Path(fth).suffix
 
@@ -16,51 +14,57 @@ def session(prompt):
             cm += 1
         return parent / f"{cm}{suff}"
 
-    ns = dbsession("1.db")
-    sessionname= ns
+ns = dbsession("1.db")
+sessionname= ns
 
-    write = sqlite3.connect(f"{ns}")
-    edit = write.cursor()
+write = sqlite3.connect(f"{ns}")
+edit = write.cursor()
 
-    edit.execute("""CREATE TABLE IF NOT EXISTS messages (
+edit.execute("""CREATE TABLE IF NOT EXISTS messages (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         sender TEXT NOT NULL, content TEXT NOT NULL)""")
 
-    def dbtksession(fth: str) -> Path:
-        parent = Path(fth).parent
-        suff = Path(fth).suffix
+def dbtksession(fthtk: str) -> Path:
+        parents= Path(fthtk).parent
+        sufftk = Path(fthtk).suffix
 
-        cm = int(Path(fth).stem)
+        cmtk = int(Path(fthtk).stem)
 
-        while (parent / f"{cm}{suff}").exists():
-            cm += 1
-        return parent / f"{cm}{suff}"
+        while (parents/ f"{cmtk}{sufftk}").exists():
+            cmtk += 1
+        return parents/ f"{cmtk}{sufftk}"
 
-    tkns = dbsession("1a.db")
-    sessionname= tkns
+tkns = dbtksession("000001.db")
+sessionname= tkns
 
-    wrte = sqlite3.connect(f"{tkns}")
-    edt = wrte.cursor()
+wrte = sqlite3.connect(f"{tkns}")
+edt = wrte.cursor()
 
-    edt.execute("""CREATE TABLE IF NOT EXISTS messages (
+edt.execute("""CREATE TABLE IF NOT EXISTS messages (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL, tokencomp TEXT NOT NULL,
+                        tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
                         tokentt TEXT NOT NULL)""")
 
+
+
+def dbyolo(prompt):
+
+
     def tksm(tokenin, tokencomp, tokentt):
+        if 
         wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?)",(tokenin, tokencomp, tokentt))
     
 
     def sm(sender, content):
-        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
+        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?, ?)",(sender, content))
 
-        def dbyolo(prompt):
-            sm("user", prompt)
-            rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt()[0])
-            sm("AI", rspnse)
+            
+    sm("user", prompt)
+    rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt)
+    sm("AI", rspnse)
 
-            tksm(tokenin, tokencomp, tokentt)
+    tksm(tokenin, tokencomp, tokentt)
 
-            return rspnse
+    return rspnse
             
 

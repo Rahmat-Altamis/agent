@@ -1,6 +1,35 @@
 {
-    "stdout":[""],
-    "stderr":[""],
-    "rtrncode":[""],
-    "stdin":[""]
+    "stdout": [
+        "",
+        "Requirement already satisfied: discord.py in /home/nabil/agent/.venv/lib/python3.14/site-packages (2.7.1)\nRequirement already satisfied: aiohttp<4,>=3.7.4 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from discord.py) (3.14.5)\nRequirement already satisfied: audioop-lts in /home/nabil/agent/.venv/lib/python3.14/site-packages (from discord.py) (0.3.1)\nRequirement already satisfied: aiohappyeyeballs>=2.5.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (2.7.1)\nRequirement already satisfied: aiosignal>=1.4.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.4.0)\nRequirement already satisfied: attrs>=17.3.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (26.1.0)\nRequirement already satisfied: frozenlist>=1.1.1 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.8.0)\nRequirement already satisfied: multidict<8.0,>=4.5 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (7.3.0)\nRequirement already satisfied: propcache>=0.2.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (0.5.4)\nRequirement already satisfied: yarl<2.0,>=1.25.1 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.25.1)\nRequirement already satisfied: idna>=2.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from yarl<2.0,>=1.25.1->aiohttp<4,>=3.7.4->discord.py) (3.22)\n",
+        "",
+        "discord.py 2.7.1 available\n",
+        "discord.py 2.7.1 available\n",
+        "Requirement already satisfied: discord.py in /home/nabil/agent/.venv/lib/python3.14/site-packages (2.7.1)\nRequirement already satisfied: aiohttp<4,>=3.7.4 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from discord.py) (3.14.5)\nRequirement already satisfied: audioop-lts in /home/nabil/agent/.venv/lib/python3.14/site-packages (from discord.py) (0.3.1)\nRequirement already satisfied: aiohappyeyeballs>=2.5.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (2.7.1)\nRequirement already satisfied: aiosignal>=1.4.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.4.0)\nRequirement already satisfied: attrs>=17.3.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (26.1.0)\nRequirement already satisfied: frozenlist>=1.1.1 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.8.0)\nRequirement already satisfied: multidict<8.0,>=4.5 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (7.3.0)\nRequirement already satisfied: propcache>=0.2.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (0.5.4)\nRequirement already satisfied: yarl<2.0,>=1.25.1 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from aiohttp<4,>=3.7.4->discord.py) (1.25.1)\nRequirement already satisfied: idna>=2.0 in /home/nabil/agent/.venv/lib/python3.14/site-packages (from yarl<2.0,>=1.25.1->aiohttp<4,>=3.7.4->discord.py) (3.22)\nDiscord bot module imported successfully\n",
+        "main.py import test passed\n"
+    ],
+    "stderr": [
+        "",
+        "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "",
+        "",
+        "",
+        "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        ""
+    ],
+    "returncode": [
+        "",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "rtrncode": [
+        ""
+    ],
+    "stdin": [
+        ""
+    ]
 }

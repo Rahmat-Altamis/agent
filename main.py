@@ -60,22 +60,23 @@ def responseais(ussrtext):
                 json.dump(result, logss, indent=4)
 
 
-    for ame, cod, tipesss in zip(names, codess, types, strict=True):
-        pathes = (workspace / ame).resolve()
-        if not pathes.is_relative_to(workspace):
-            raise ValueError("Invalid file path")
+            for ame, cod, tipess in zip(codess, names, types, strict=True):
+                    pathes = (workspace / ame).resolve()
+                    if not pathes.is_relative_to(workspace):
+                        raise ValueError("Invalid file path")
+            
+            pathes.parent.mkdir(parents=True, exist_ok=True)
+            
+            
+            
+            with open(pathes, "w", encoding="utf-8") as fff:
+                    fff.write(cod.strip())
+                    
+            with open("logses.json", "w", encoding="utf-8") as logses:
+                                json.dump(loadser, logses, indent=4)
+                     
+            return rspnse, tokenin, tokencomp,tokentt
 
-    pathes.parent.mkdir(parents=True, exist_ok=True)
-
-
-
-    with open(pathes, "w", encoding="utf-8") as fff:
-        fff.write(cod.strip())
-        
-    with open("logses.json", "w", encoding="utf-8") as logses:
-                    json.dump(loadser, logses, indent=4)
-         
-    return rspnse, tokenin, tokencomp,tokentt
 
 def yolo(ussr):
     workspace = (Path(__file__).parent / ussrpath).resolve()

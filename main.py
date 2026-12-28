@@ -14,6 +14,7 @@ yolotemplate = json.load(open("yolo.json"))
 ussrpath= servicekey["pathes"] 
 key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
+tokebnsss = servicekey["tokens"]
 
 client = OpenRouter(
     api_key=key,
@@ -30,6 +31,7 @@ def responseais(ussrtext):
     response = client.chat.send(
         model= prfmodel,
         messages=[{"role": "user", "content": prompt}],
+        max_tokens= tokebnsss
     )
     loadser = response.choices[0].message.content
     data = json.loads(loadser)
@@ -86,15 +88,14 @@ def yolo(ussr):
             ster = slog["stderr"]
             rtrn = slog["rtrncode"]
             stdin = slog["stdin"]
-            tokenin = response.uasge.prompt_tokens
-            tokencomp = response.usage.completion_tokens
-            tokentt = response.usage.total_tokens
 
-            prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin}"
+
+            prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
             response = client.chat.send(
                  model = prfmodel,
-                 messages=[{"role": "user", "content": prmpt}]
+                 messages=[{"role": "user", "content": prmpt}],
+                 max_tokens= tokebnsss
             )
 
             ldser = response.choices[0].message.content
@@ -107,6 +108,9 @@ def yolo(ussr):
             ctbi = dts["codetobeinputted"]
             cdnm = dts["codename"]
             tyon = dts["terminalyorno"]
+            tokenin = response.usage.prompt_tokens
+            tokencomp = response.usage.completion_tokens
+            tokentt = response.usage.total_tokens
         
 
             if crnt == 5:
@@ -138,7 +142,7 @@ def yolo(ussr):
                     fff.write(cod.strip())
                     
             with open("logses.json", "w", encoding="utf-8") as logses:
-                                json.dump(loadser, logses, indent=4)
+                                json.dump(ldser, logses, indent=4)
                      
             return rspnse, tokenin, tokencomp,tokentt
 

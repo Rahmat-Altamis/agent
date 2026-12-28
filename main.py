@@ -125,15 +125,22 @@ def yolo(ussr):
                     with open("yolologs.json", "w", encoding="utf-8") as fes:
                          json.dump(daa, fes, indent=4, ensure_ascii=False)
 
-            for ame, cod in zip(cdnm, ctbi, strict=True):
-                ussrpath = (workspace / ame).resolve()
-                if not ussrpath.is_relative_to(workspace):
-                    raise ValueError("Invalid file path")
+            for ame, cod, in zip(cdnm, ctbi, strict=True):
+                    pathes = (workspace / ame).resolve()
+                    if not pathes.is_relative_to(workspace):
+                        raise ValueError("Invalid file path")
+            
+            pathes.parent.mkdir(parents=True, exist_ok=True)
+            
+            
+            
+            with open(pathes, "w", encoding="utf-8") as fff:
+                    fff.write(cod.strip())
                     
-            ussrpath.parent.mkdir(parents=True, exist_ok=True)
-
-            with open(ussrpath, "w", encoding="utf-8") as frrr:
-                 frrr.write(cod.strip())
+            with open("logses.json", "w", encoding="utf-8") as logses:
+                                json.dump(loadser, logses, indent=4)
+                     
+            return rspnse, tokenin, tokencomp,tokentt
 
 
                     

@@ -76,68 +76,64 @@ def responseais(ussrtext):
     return rspnse, tokenin, tokencomp,tokentt
 
 def yolo(ussr):
-    trees = subprocess.run(f"cd {ussrpath} && ls -l", shell=True)
-    slog = json.load(open("yolologs.json"))
-    logssssss = json.load(open("yolo.json"))
-    stout = slog["stdout"]
-    ster = slog["stderr"]
-    rtrn = slog["rtrncode"]
-    stdin = slog["stdin"]
-    ldser = response.choices[0].message.content
-    dts = json.loads(ldser)
-    rspnse = dts["response"]
-    hlogs = dts["logs"]
-    trmnl =dts["terminal"]
-    lgs =  dts["logses"]
-    crnt = dts["current"]
-    ctbi = dts["codetobeinputted"]
-    cdnm = dts["codename"]
-    tyon = dts["terminalyorno"]
-    trtrtfrt = response.choices[0].message.content.current
+    workspace = (Path(__file__).parent / ussrpath).resolve()
+    workspace.mkdir(parents=True, exist_ok=True)
 
+    while True:
+            slog = json.load(open("yolologs.json"))
+            logssssss = json.load(open("yolo.json"))
+            stout = slog["stdout"]
+            ster = slog["stderr"]
+            rtrn = slog["rtrncode"]
+            stdin = slog["stdin"]
+            tokenin = response.uasge.prompt_tokens
+            tokencomp = response.usage.completion_tokens
+            tokentt = response.usage.total_tokens
 
-    prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin}"
+            prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin}"
 
-    while trtrtfrt != 5:
-        response = client.chat.send(
-            model= prfmodel,
-            messages=[{"role": "user", "content": prmpt}],
-        )
+            response = client.chat.send(
+                 model = prfmodel,
+                 messages=[{"role": "user", "content": prmpt}]
+            )
 
-        if tyon["terminalyorno"] > 2:
-            workspace = (Path(__file__).parent / ussrpath).resolve()
-            workspace.mkdir(parents=True, exist_ok=True)
-            process = subprocess.run(trmnl, shell=True, cwd=workspace, capture_output=True,text=True)
-
-            result = process.stdout
-            with open("logs.json", "w", encoding="utf-8") as logss:
-                json.dump(result, logss, indent=4)
-
-
-        for ame, cod in zip(cdnm, ctbi, strict=True):
-            pathes = (workspace / ame).resolve()
-            if not pathes.is_relative_to(workspace):
-                raise ValueError("Invalid file path")
-
-        pathes.parent.mkdir(parents=True, exist_ok=True)
-
-
-
-
-        with open(pathes, "w", encoding="utf-8") as fff:
-            fff.write(cod.strip())
-        
-        with open("logses.json", "w", encoding="utf-8") as logses:
-            json.dump(ldser, logses, indent=4)
-
-
-        daa["stdout"].append(result.stdout)
-        daa["stderr"].append(result.stderr)
-        daa["returncode"].append(result.returncode)
-
-        with open("yolologs.json", "w", encoding="utf-8") as fes:
-            json.dump(daa, fes, indent=4, ensure_ascii=False)
+            ldser = response.choices[0].message.content
+            dts = json.loads(ldser)
+            rspnse = dts["response"]
+            hlogs = dts["logs"]
+            trmnl = dts["terminal"]
+            lgs =  dts["logses"]
+            crnt = dts["current"]
+            ctbi = dts["codetobeinputted"]
+            cdnm = dts["codename"]
+            tyon = dts["terminalyorno"]
         
 
+            if crnt == 5:
+                return rspnse, tokenin, tokencomp,tokentt
 
-    
+            if tyon > 2:
+                if isinstance(trmnl, list):
+                    trmnl = "&&".join(trmnl)
+                    result = subprocess.run(trmnl ,shell=True, cwd=workspace, capture_output=True, text=True)
+
+                    daa = json.load(open("yolologs.json"))
+                    daa["stdout"].append(result.stdout)
+                    daa["stderr"].append(result.stderr)
+                    daa["returncode"].append(result.returncode)
+
+                    with open("yolologs.json", "w", encoding="utf-8") as fes:
+                         json.dump(daa, fes, indent=4, ensure_ascii=False)
+
+            for ame, cod in zip(cdnm, ctbi, strict=True):
+                ussrpath = (workspace / ame).resolve()
+                if not ussrpath.is_relative_to(workspace):
+                    raise ValueError("Invalid file path")
+                    
+            ussrpath.parent.mkdir(parents=True, exist_ok=True)
+
+            with open(ussrpath, "w", encoding="utf-8") as frrr:
+                 frrr.write(cod.strip())
+
+
+                    

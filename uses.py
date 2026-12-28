@@ -1,5 +1,5 @@
 import main
-from main import responseais
+from main import yolo
 
 
-print(main.responseais(""))
+print(main.responseais("hello what is my name"))

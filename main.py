@@ -23,7 +23,25 @@ client = OpenRouter(
     server_url=urllllll,
 )
 
+worker2 = OpenRouter(
+    api_key=key,
+    server_url=urllllll,
+)
 
+worker1 = OpenRouter(
+    api_key=key,
+    server_url=urllllll,
+)
+
+def dbsession(fth: str) -> Path:
+        parent = Path(fth).parent
+        suff = Path(fth).suffix
+
+        cm = int(Path(fth).stem)
+
+        while (parent / f"{cm}{suff}").exists():
+            cm += 1
+        return parent / f"{cm}{suff}"
 
 def responseais(ussrtext):
     trees = subprocess.run(f"cd {ussrpath} && ls -l", shell=True)
@@ -151,5 +169,118 @@ def yolo(ussr):
 
 
                     
-def subagent():
-       print("in progress buddy")
+def trueagent(prompt):
+    home = subprocess.run(["ls", "-la"], cwd=Path.home())
+    violin = json.load(open("orchestration.json"))
+    model = json.load(open("model.json"))
+    mdl1 = model["mdl1"]
+    mdl2 = model["mdl2"]
+    prmpt = f"{prompt} always response in a json string with template from {violin}"
+    response = client.chat.send(
+            model= prfmodel,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens= tokebnsss
+        )
+    ser = response.choices[0].message.content
+    dt = json.loads(ser)
+
+    tokenn = response.usage.prompt_tokens
+    tokenomp = response.usage.completion_tokens
+    tokent = response.usage.total_tokens
+
+    ret = {
+    "stdout": [],
+    "stderr": [],
+    "returncode": [],
+    "rtrncode": [],
+    "stdin": []
+    }
+
+    yolologs1 = dbsession("00001.json")
+    yl1 = yolologs1
+    yolologs2 = dbsession("0000000001.json")
+    yl2 = yolologs2
+    yolologsmain = dbsession("000000000000.json")
+    ylm = yolologsmain
+    yolologsbake = dbsession("001.json")
+
+    with open(yl1, yl2, ylm, "w", encoding="utf-8") as fih:
+        json.dump(ret, fih, indent=4)
+
+    jb1 = dt["job1"]
+    jb2 = dt["job2"]
+
+    if jb1 is not None:
+                       slog = json.load(open(yl1))
+                       logssssss = json.load(open("yolo.json"))
+                       stout = slog["stdout"]
+                       ster = slog["stderr"]
+                       rtrn = slog["rtrncode"]
+                       stdin = slog["stdin"]
+           
+           
+                       prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+           
+                       response = client.chat.send(
+                            model = mdl1,
+                            messages=[{"role": "user", "content": prmpt}],
+                            max_tokens= tokebnsss
+                       )
+           
+                       ldser = response.choices[0].message.content
+                       dts = json.loads(ldser)
+                       rspnse = dts["response"]
+                       hlogs = dts["logs"]
+                       trmnl = dts["terminal"]
+                       lgs =  dts["logses"]
+                       crnt = dts["current"]
+                       ctbi = dts["codetobeinputted"]
+                       cdnm = dts["codename"]
+                       tyon = dts["terminalyorno"]
+                       global tokenin1, tokencomp1, tokentt1
+                       tokenin1 = response.usage.prompt_tokens
+                       tokencomp1 = response.usage.completion_tokens
+                       tokentt1 = response.usage.total_tokens
+                   
+           
+                       if crnt == 5:
+                        
+           
+                       if tyon > 2:
+                           if isinstance(trmnl, list):
+                               trmnl = "&&".join(trmnl)
+                               result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
+           
+                               daa = json.load(open("yolologs.json"))
+                               daa["stdout"].append(result.stdout)
+                               daa["stderr"].append(result.stderr)
+                               daa["returncode"].append(result.returncode)
+           
+                               with open(yl1, "w", encoding="utf-8") as fes:
+                                    json.dump(daa, fes, indent=4, ensure_ascii=False)
+           
+                       for ame, cod, in zip(cdnm, ctbi, strict=True):
+                               pathes = (home / ame).resolve()
+                               if not pathes.is_relative_to(home):
+                                   raise ValueError("Invalid file path")
+                       
+                       pathes.parent.mkdir(parents=True, exist_ok=True)
+                       
+                       
+                       
+                       with open(pathes, "w", encoding="utf-8") as fff:
+                               fff.write(cod.strip())
+                               
+                       with open(yolologsbake, "w", encoding="utf-8") as logses:
+                                           json.dump(ldser, logses, indent=4)
+                                
+                       return rspnse1, tokenin1, tokencomp1,tokentt1
+
+    tokenintt = tokenin1
+        
+
+
+
+    rspns = "in progress buddy"
+    return rspns
+    

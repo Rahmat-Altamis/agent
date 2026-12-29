@@ -89,3 +89,19 @@ def sesssions(prompt, dbname = None, dbtk = None):
         return rspnse 
     
     
+def changeprofider(urlink, keyes, model):
+     servicekey = json.load(open("key.json"))
+     key = servicekey["hcai"]
+     model = servicekey["prefermodel"]
+
+     with open("key.json", "r", encoding="utf-8") as ftt:
+        ttt = json.load(ftt)
+
+        ttt["hcai"] = keyes
+        ttt["url"] = urlink
+        ttt["prefermodel"] = model
+
+        with open("key.json", "w", encoding="utf-8") as file:
+            json.dump(ttt, file, indent=4, ensure_ascii=False)
+
+

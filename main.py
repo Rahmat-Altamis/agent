@@ -503,20 +503,27 @@ def trueagent(prompt):
 
     if search is not None:
         global answer
-        answer = ask_with_search{search}
+        answer = ask_with_search(search)
     
     prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null"
-    
 
+    ronse = client.chat.send(
+            model= prfmodel,
+            messages=[{"role": "user", "content": prmpt2}],
+            max_tokens= tokebnsss
+        )
 
+    sed = ronse.usage
+    d = json.loads(sed)
 
-    tokenin = tokenin1 + tokenin2 + tokenn +tokenin3
-    tokencomp = tokencomp1 + tokencomp2 + tokenomp + tokencomp3
-    tokentt = tokent + tokentt1 + tokentt2 +tokentt3
+    tokenansin = d["prompt_tokens"]
+    tokenanscomp = d["completion_tokens"]
+    tokenanstot = d["total_tokens"]
+
+    tokenin = tokenin1 + tokenin2 + tokenn +tokenin3 + tokenansin
+    tokencomp = tokencomp1 + tokencomp2 + tokenomp + tokencomp3 + tokenanscomp
+    tokentt = tokent + tokentt1 + tokentt2 +tokentt3 + tokenanstot
         
-
-
-
-    rspns = "in progress buddy"
+    rspns = ronse.choices[0].message.content
     return rspns, tokenin, tokencomp, tokentt
     

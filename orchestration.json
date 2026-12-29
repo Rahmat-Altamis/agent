@@ -1,10 +1,10 @@
 {
     "plan": "describe the project in detailed string",
     "langguage": "describe the langguage the program will use",
-    "library": "list all the library that will be needed",
+    "library": "list all the library that will be needed will be installed by an engine dont tell a worker to install things return none if no (non string none. json none)",
     "chema": "schemathic for other agents to be worked with",
-    "workr": "you have 2 extra workers choose wisely for each one for its job",
     "job1": "job for worker 1, put null in no string if there is no",
     "job2":"job for worker 2, put null in no string and lowercase if no",
-    "rspnse":"this is for the prompt sender would be shown before the plan"
+    "rspnse":"this is for the prompt sender would be shown before the plan",
+    "websearch":"if you need to search input your quoery here the system will asnwer it input null if no"
 }

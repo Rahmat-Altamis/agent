@@ -7,6 +7,10 @@ from pydantic import BaseModel
 import uvicorn
 import shlex
 from pathlib import Path
+import os
+import requests
+
+from openai import OpenAI
 
 servicekey = json.load(open("key.json"))
 template = json.load(open("prompt.json"))
@@ -233,6 +237,136 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                                 
                     return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
 
+
+
+# Initialize Hack Club AI
+hackclub = OpenAI(
+    api_key=os.environ["HACK_CLUB_AI_API_KEY"],
+    base_url="https://ai.hackclub.com/proxy/v1",
+)
+
+
+def search_web(query):
+    response = requests.get(
+        "https://search.hackclub.com/res/v1/web/search",
+        params={
+            "q": query,
+            "count": 5,
+        },
+        headers={
+            "Authorization": (
+                f"Bearer {os.environ['HACK_CLUB_SEARCH_API_KEY']}"
+            ),
+        },
+        timeout=30,
+    )
+
+    response.raise_for_status()
+    return response.json()
+
+
+def ask_with_search(question):
+    # 1. Search the web
+    search_results = search_web(question)
+
+    # 2. Format search results
+    results = search_results.get("web", {}).get("results", [])
+
+    context = "\n\n".join(
+        f"[{result.get('title', 'Untitled')}]"
+        f"({result.get('url', '')})\n"
+        f"{result.get('description', '')}"
+        for result in results
+    )
+
+    # 3. Ask AI with search context
+    response = hackclub.chat.completions.create(
+        model="qwen/qwen3-32b",
+        messages=[
+            {
+                "role": "system",
+                "content": f"""You are a helpful assistant.Use the following web search results to answer questions accurately.Cite sources using Markdown links.Web search results:{context or 'No search results found.'}""",
+            },
+            {
+                "role": "user",
+                "content": question,
+            },
+        ],
+    )
+
+    return response.choices[0].message.content
+
+
+# Example usage
+
+
+def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
+    slog = json.load(open(yl1))
+    logssssss = json.load(open("yolo.json"))
+    stout = slog["stdout"]
+    ster = slog["stderr"]
+    rtrn = slog["rtrncode"]
+    stdin = slog["stdin"]
+           
+           
+    prmpt = f"install library in this list:{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+           
+    response = client.chat.send(
+        model = mdl1,
+        messages=[{"role": "user", "content": prmpt}],
+        max_tokens= tokebnsss
+    )
+           
+    ldser = response.choices[0].message.content
+    dts = json.loads(ldser)
+    rspnse3 = dts["response"]
+    hlogs3 = dts["logs"]
+    trmnl3 = dts["terminal"]
+    lgs3 =  dts["logses"]
+    crnt3 = dts["current"]
+    ctbi3 = dts["codetobeinputted"]
+    cdnm3 = dts["codename"]
+    tyon = dts["terminalyorno"]
+    tokenin3 = response.usage.prompt_tokens
+    tokencomp3 = response.usage.completion_tokens
+    tokentt3  = response.usage.total_tokens
+                   
+           
+    if crnt2 == 5:
+        return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+                        
+           
+    if tyon > 2:
+        if isinstance(trmnl, list):
+            trmnl = "&&".join(trmnl)
+            result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
+           
+            daa = json.load(open("yolologs.json"))
+            daa["stdout"].append(result.stdout)
+            daa["stderr"].append(result.stderr)
+            daa["returncode"].append(result.returncode)
+           
+            with open(yl1, "w", encoding="utf-8") as fes:
+                json.dump(daa, fes, indent=4, ensure_ascii=False)
+           
+                for ame, cod, in zip(cdnm3, ctbi3, strict=True):
+                    pathes = (home / ame).resolve()
+                    if not pathes.is_relative_to(home):
+                        raise ValueError("Invalid file path")
+                       
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
+                       
+                       
+                       
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                               fff.write(cod.strip())
+                               
+                    with open(yolologsbake, "w", encoding="utf-8") as logses:
+                                           json.dump(ldser, logses, indent=4)
+                                
+                    return rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
+
+
 def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
     logssssss = json.load(open("yolo.json"))
@@ -298,6 +432,7 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                                            json.dump(ldser, logses, indent=4)
                                 
                     return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+
                     
 def trueagent(prompt):
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
@@ -305,6 +440,7 @@ def trueagent(prompt):
     model = json.load(open("model.json"))
     mdl1 = model["mdl1"]
     mdl2 = model["mdl2"]
+    mdl3 = model["mdl3"]
     prmpt = f"{prompt} always response in a json string with template from {violin}"
     response = client.chat.send(
             model= prfmodel,
@@ -313,6 +449,12 @@ def trueagent(prompt):
         )
     ser = response.choices[0].message.content
     dt = json.loads(ser)
+    rspns = dt["rspnse"]
+    plan = dt["plan"]
+    chema = dt["chema"]
+
+
+
 
     tokenn = response.usage.prompt_tokens
     tokenomp = response.usage.completion_tokens
@@ -330,16 +472,26 @@ def trueagent(prompt):
     yl1 = yolologs1
     yolologs2 = dbsession("0000000001.json")
     yl2 = yolologs2
-    yolologsmain = dbsession("000000000000.json")
+    yolologsmain = dbsession("000000000001.json")
     ylm = yolologsmain
     yolologsbake = dbsession("001.json")
+    yolologs3 = dbsession("000000001.json")
+    yl3= yolologs3
+    search = dt["websearch"]
+
+  
+
 
     with open(yl1, yl2, ylm, "w", encoding="utf-8") as fih:
         json.dump(ret, fih, indent=4)
 
     jb1 = dt["job1"]
     jb2 = dt["job2"]
+    trmnll = dt["library"]
 
+    if trmnll is not None:
+        trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
+        global rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
     if jb1 is not None:
         agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake)
 
@@ -349,13 +501,22 @@ def trueagent(prompt):
         agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake)
         global rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
+    if search is not None:
+        global answer
+        answer = ask_with_search{search}
+    
+    prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null"
     
 
-    tokenintt = tokenin1
+
+
+    tokenin = tokenin1 + tokenin2 + tokenn +tokenin3
+    tokencomp = tokencomp1 + tokencomp2 + tokenomp + tokencomp3
+    tokentt = tokent + tokentt1 + tokentt2 +tokentt3
         
 
 
 
     rspns = "in progress buddy"
-    return rspns
+    return rspns, tokenin, tokencomp, tokentt
     

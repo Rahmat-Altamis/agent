@@ -167,7 +167,137 @@ def yolo(ussr):
                      
             return rspnse, tokenin, tokencomp,tokentt
 
+def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
+    slog = json.load(open(yl1))
+    logssssss = json.load(open("yolo.json"))
+    stout = slog["stdout"]
+    ster = slog["stderr"]
+    rtrn = slog["rtrncode"]
+    stdin = slog["stdin"]
+           
+           
+    prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+           
+    response = client.chat.send(
+        model = mdl1,
+        messages=[{"role": "user", "content": prmpt}],
+        max_tokens= tokebnsss
+    )
+           
+    ldser = response.choices[0].message.content
+    dts = json.loads(ldser)
+    rspnse1 = dts["response"]
+    hlogs1 = dts["logs"]
+    trmnl1 = dts["terminal"]
+    lgs1 =  dts["logses"]
+    crnt1 = dts["current"]
+    ctbi1 = dts["codetobeinputted"]
+    cdnm1 = dts["codename"]
+    tyon = dts["terminalyorno"]
+    tokenin1 = response.usage.prompt_tokens
+    tokencomp1 = response.usage.completion_tokens
+    tokentt1 = response.usage.total_tokens
+                   
+           
+    if crnt1 == 5:
+        return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
+                        
+           
+    if tyon > 2:
+        if isinstance(trmnl, list):
+            trmnl = "&&".join(trmnl)
+            result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
+           
+            daa = json.load(open("yolologs.json"))
+            daa["stdout"].append(result.stdout)
+            daa["stderr"].append(result.stderr)
+            daa["returncode"].append(result.returncode)
+           
+            with open(yl1, "w", encoding="utf-8") as fes:
+                json.dump(daa, fes, indent=4, ensure_ascii=False)
+           
+                for ame, cod, in zip(cdnm1, ctbi1, strict=True):
+                    pathes = (home / ame).resolve()
+                    if not pathes.is_relative_to(home):
+                        raise ValueError("Invalid file path")
+                       
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
+                       
+                       
+                       
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                               fff.write(cod.strip())
+                               
+                    with open(yolologsbake, "w", encoding="utf-8") as logses:
+                                           json.dump(ldser, logses, indent=4)
+                                
+                    return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
 
+def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
+    slog = json.load(open(yl1))
+    logssssss = json.load(open("yolo.json"))
+    stout = slog["stdout"]
+    ster = slog["stderr"]
+    rtrn = slog["rtrncode"]
+    stdin = slog["stdin"]
+           
+           
+    prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+           
+    response = client.chat.send(
+        model = mdl1,
+        messages=[{"role": "user", "content": prmpt}],
+        max_tokens= tokebnsss
+    )
+           
+    ldser = response.choices[0].message.content
+    dts = json.loads(ldser)
+    rspnse2 = dts["response"]
+    hlogs2 = dts["logs"]
+    trmnl2 = dts["terminal"]
+    lgs2 =  dts["logses"]
+    crnt2 = dts["current"]
+    ctbi2 = dts["codetobeinputted"]
+    cdnm2 = dts["codename"]
+    tyon = dts["terminalyorno"]
+    tokenin2 = response.usage.prompt_tokens
+    tokencomp2 = response.usage.completion_tokens
+    tokentt2  = response.usage.total_tokens
+                   
+           
+    if crnt2 == 5:
+        return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+                        
+           
+    if tyon > 2:
+        if isinstance(trmnl, list):
+            trmnl = "&&".join(trmnl)
+            result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
+           
+            daa = json.load(open("yolologs.json"))
+            daa["stdout"].append(result.stdout)
+            daa["stderr"].append(result.stderr)
+            daa["returncode"].append(result.returncode)
+           
+            with open(yl1, "w", encoding="utf-8") as fes:
+                json.dump(daa, fes, indent=4, ensure_ascii=False)
+           
+                for ame, cod, in zip(cdnm2, ctbi2, strict=True):
+                    pathes = (home / ame).resolve()
+                    if not pathes.is_relative_to(home):
+                        raise ValueError("Invalid file path")
+                       
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
+                       
+                       
+                       
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                               fff.write(cod.strip())
+                               
+                    with open(yolologsbake, "w", encoding="utf-8") as logses:
+                                           json.dump(ldser, logses, indent=4)
+                                
+                    return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
                     
 def trueagent(prompt):
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
@@ -211,70 +341,15 @@ def trueagent(prompt):
     jb2 = dt["job2"]
 
     if jb1 is not None:
-                       slog = json.load(open(yl1))
-                       logssssss = json.load(open("yolo.json"))
-                       stout = slog["stdout"]
-                       ster = slog["stderr"]
-                       rtrn = slog["rtrncode"]
-                       stdin = slog["stdin"]
-           
-           
-                       prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
-           
-                       response = client.chat.send(
-                            model = mdl1,
-                            messages=[{"role": "user", "content": prmpt}],
-                            max_tokens= tokebnsss
-                       )
-           
-                       ldser = response.choices[0].message.content
-                       dts = json.loads(ldser)
-                       rspnse = dts["response"]
-                       hlogs = dts["logs"]
-                       trmnl = dts["terminal"]
-                       lgs =  dts["logses"]
-                       crnt = dts["current"]
-                       ctbi = dts["codetobeinputted"]
-                       cdnm = dts["codename"]
-                       tyon = dts["terminalyorno"]
-                       global tokenin1, tokencomp1, tokentt1
-                       tokenin1 = response.usage.prompt_tokens
-                       tokencomp1 = response.usage.completion_tokens
-                       tokentt1 = response.usage.total_tokens
-                   
-           
-                       if crnt == 5:
-                        
-           
-                       if tyon > 2:
-                           if isinstance(trmnl, list):
-                               trmnl = "&&".join(trmnl)
-                               result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
-           
-                               daa = json.load(open("yolologs.json"))
-                               daa["stdout"].append(result.stdout)
-                               daa["stderr"].append(result.stderr)
-                               daa["returncode"].append(result.returncode)
-           
-                               with open(yl1, "w", encoding="utf-8") as fes:
-                                    json.dump(daa, fes, indent=4, ensure_ascii=False)
-           
-                       for ame, cod, in zip(cdnm, ctbi, strict=True):
-                               pathes = (home / ame).resolve()
-                               if not pathes.is_relative_to(home):
-                                   raise ValueError("Invalid file path")
-                       
-                       pathes.parent.mkdir(parents=True, exist_ok=True)
-                       
-                       
-                       
-                       with open(pathes, "w", encoding="utf-8") as fff:
-                               fff.write(cod.strip())
-                               
-                       with open(yolologsbake, "w", encoding="utf-8") as logses:
-                                           json.dump(ldser, logses, indent=4)
-                                
-                       return rspnse1, tokenin1, tokencomp1,tokentt1
+        agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake)
+
+        global rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
+
+    if jb2 is not None:
+        agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake)
+        global rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+
+    
 
     tokenintt = tokenin1
         

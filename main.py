@@ -15,10 +15,12 @@ ussrpath= servicekey["pathes"]
 key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
 tokebnsss = servicekey["tokens"]
+urllllll = servicekey["url"]
+
 
 client = OpenRouter(
     api_key=key,
-    server_url="https://ai.hackclub.com/proxy/v1",
+    server_url=urllllll,
 )
 
 
@@ -149,3 +151,5 @@ def yolo(ussr):
 
 
                     
+def subagent():
+       print("in progress buddy")

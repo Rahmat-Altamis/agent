@@ -3,6 +3,7 @@ import sqlite3
 from main import yolo
 import pathlib
 from pathlib import Path
+import json
 
 def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
@@ -47,24 +48,44 @@ edt.execute("""CREATE TABLE IF NOT EXISTS messages (
 
 
 
-def dbyolo(prompt):
+            
+def sesssions(prompt, dbname = None, dbtk = None):
+    if dbname is None:
+        global ns
+        ns = dbsession("1.db")
 
+        write = sqlite3.connect(f"{ns}")
+        edit = write.cursor()
+
+        edit.execute("""CREATE TABLE IF NOT EXISTS messages (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
+        global tkns
+        tkns = dbtksession("000001.db")
+
+        wrte = sqlite3.connect(f"{tkns}")
+        edt = wrte.cursor()
+
+        edt.execute("""CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
+                        tokentt TEXT NOT NULL)""")
 
     def tksm(tokenin, tokencomp, tokentt):
-        if 
-        wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?)",(tokenin, tokencomp, tokentt))
+        wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?, ?)",(tokenin, tokencomp, tokentt))
     
 
     def sm(sender, content):
-        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?, ?)",(sender, content))
+        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
 
-            
     sm("user", prompt)
     rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt)
     sm("AI", rspnse)
 
     tksm(tokenin, tokencomp, tokentt)
 
-    return rspnse
-            
+    if dbname & dbtk is None:
+        return rspnse, ns, tkns
 
+    else:
+        return rspnse 
+    
+    

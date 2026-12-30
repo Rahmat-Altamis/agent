@@ -228,7 +228,31 @@ def tokenmanaher(dbtkname):
 
     return jsn
 
+def maxtokenusage(token=None):
 
+    if token is None:
+        tddd = 1000000000000
+        with open("json/key.json", "r", encoding="utf-8") as file:
+            servicekey = json.load(file)
+
+        servicekey["tokens"] = tddd
+
+        with open("json/key.json", "w", encoding="utf-8") as foe:
+            json.dump(servicekey, foe, indent=4)
+
+        return f"token set to  {tddd}"
+
+    with open("json/key.json", "r", encoding="utf-8") as file:
+        servicekey = json.load(file)
+
+    servicekey["tokens"] = token
+
+    with open("json/key.json", "w", encoding="utf-8") as file:
+        json.dump(servicekey, file, indent=4)
+
+    return f"token max set to {token}"
+
+    
 
 
 

@@ -17,6 +17,8 @@ from uses import contextmanaher
 servicekey = json.load(open("json/key.json"))
 template = json.load(open("json/prompt.json"))
 yolotemplate = json.load(open("json/yolo.json"))
+model = json.load(open("json/model.json"))
+pdfmodel = model["pdfmodel"]
 ussrpath= servicekey["pathes"] 
 key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
@@ -473,7 +475,7 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
                     
-def trueagent(prompt, images, dbname):
+def trueagent(prompt, images, dbname, dkname = None):
     context = cntxmnger(dbname)
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
     violin = json.load(open("json/orchestration.json"))
@@ -481,6 +483,7 @@ def trueagent(prompt, images, dbname):
     mdl1 = model["mdl1"]
     mdl2 = model["mdl2"]
     mdl3 = model["mdl3"]
+
     if images is not None:
         global rtrt
         sendimahes(images)
@@ -496,6 +499,11 @@ def trueagent(prompt, images, dbname):
     rspns1 = dt["rspnse"]
     plan = dt["plan"]
     chema = dt["chema"]
+    docs = dt["docs"]
+    dcprompt = dt['docsprompt']
+
+    if docs is not None:
+        pdf(docs, dcprompt, dkname)
 
 
 
@@ -541,8 +549,8 @@ def trueagent(prompt, images, dbname):
     trmnll = dt["library"]
 
     if trmnll is not None:
-        trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
         global rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
+        rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3 = trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
     if jb1 is not None:
         agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake, plan, chema)
 
@@ -595,3 +603,43 @@ def cntxmnger(dbname):
     ser = response.choices[0].message.content
 
     return ser
+
+
+
+def encode_pdf(path):
+    with open(path, "rb") as f:
+        return f"data:application/pdf;base64,{base64.b64encode(f.read()).decode()}"
+
+def pdf(path, prmptt, dkname):
+    response = requests.post(urllllll,
+    headers={
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json"
+    },
+    json={
+        "model": pdfmodel,
+        "messages": [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prmptt},
+                {
+                    "type": "file",
+                    "file": {
+                        "filename": dkname,
+                        "file_data": encode_pdf(path)
+                    }
+                }
+            ]
+        }],
+        "plugins": [{"id": "file-parser", "pdf": {"engine": "mistral-ocr"}}]
+    }
+    )
+
+    response = requests.post(...)
+
+    answer = response.json()["choices"][0]["message"]["content"]
+    tokenin = response.json()["usage"]["prompt_tokens"]
+    tokencomp = response.json()["usage"]["completion_tokens"]
+    tokentt = response.json()["usage"]["total_tokens"]
+
+    return answer, tokenin, tokencomp, tokentt

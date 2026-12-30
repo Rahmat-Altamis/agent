@@ -176,6 +176,19 @@ def modelupdt():
     with open("json/models.json", "w") as file:
         json.dump(models, file, indent=4)
 
+def piano(m1, m2, m3):
+    servicekey = json.load(open("json/model.json"))
+
+    m1 = servicekey["m1"]
+    m2= servicekey["m2"]
+    m3= servicekey["m3"]
+
+    ttttt = "model setted for m1 m2 and m3"
+    return ttttt
+
+
+
+
 
 
 

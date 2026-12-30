@@ -332,7 +332,7 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     tokentt3  = response.usage.total_tokens
                    
            
-    if crnt3naah == 5:
+    if crnt3 == 5:
         return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
                         
            

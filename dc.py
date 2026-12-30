@@ -5,7 +5,7 @@ from discord.ext import commands
 from discord import app_commands
 from uses import sesssions
 from uses import clear
-
+from uses import changeprofider
 with open("key.json", "r") as key:
     dta = json.load(key)
 
@@ -74,14 +74,17 @@ async def clr(interaction: discord.interactions, password: int):
         await interaction.response.send_message(f"db {ffp} this is cant be undone")
         return
 
-@bot.tree.command(name="changeprovideer", description="change your AI provider")
-async def proviv(interaction= discord.interactions, token= str | None = None, urllls = str | None = None , modelll= str | None = None):
+@bot.tree.command(name="changeprovideer", description="change your AI provider, dont put a thing if you only wants to change a few variable")
+async def proviv (interaction: discord.interactions, token: str | None = None, urllls : str | None = None , modelll: str | None = None):
     usid= interaction.User.id
 
     if usid is not did:
         f = "MATE you are not authorized to do that"
         await interaction.followup.send_message(f"{f}")
         return
+    
+
+    changeprofider(urllls, token, modelll)    
 
     
     

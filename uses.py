@@ -113,11 +113,17 @@ def clear(dbname, dbtkname):
 
 
 def changeprofider(urlink, keyes, model):
-     servicekey = json.load(open("key.json"))
-     key = servicekey["hcai"]
-     model = servicekey["prefermodel"]
+    servicekey = json.load(open("key.json"))
+    modelist = json.load(open("models.json"))
+    key = servicekey["hcai"]
+    mdfffrfrf = modelist["model"]
+    model = servicekey["prefermodel"]
 
-     with open("key.json", "r", encoding="utf-8") as ftt:
+    if model not in mdfffrfrf:
+         global ffffffff
+         ffffffff = "model is probably not valid you could update models.json do avoid this"
+
+    with open("key.json", "r", encoding="utf-8") as ftt:
         ttt = json.load(ftt)
 
         if keyes is None:
@@ -125,7 +131,7 @@ def changeprofider(urlink, keyes, model):
             ttt["prefermodel"] = model
 
         if urlink is None:
-            ttt["keyes"]=keyes
+            ttt["hcai"]=keyes
             ttt["model"]=model
 
         if model is None:
@@ -139,10 +145,18 @@ def changeprofider(urlink, keyes, model):
 
         if model and urlink is None:
             ttt["hcai"]=keyes
-        ttt["url"] = urlink
-        ttt["prefermodel"] = model
+
+        if model and urlink and model is not None:
+            ttt["hcai"] = keyes 
+            ttt["url"] = urlink
+            ttt["prefermodel"] = model
 
         with open("key.json", "w", encoding="utf-8") as file:
             json.dump(ttt, file, indent=4, ensure_ascii=False)
+
+        secccucece = f"variable is inputted {ffffffff}"
+        return secccucece
+        
+        
 
 

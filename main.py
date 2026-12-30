@@ -12,6 +12,7 @@ import requests
 import requests
 import base64
 from openai import OpenAI
+from uses import contextmanaher
 
 servicekey = json.load(open("json/key.json"))
 template = json.load(open("json/prompt.json"))
@@ -472,7 +473,8 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
                     
-def trueagent(prompt, images):
+def trueagent(prompt, images, dbname):
+    context = cntxmnger(dbname)
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
     violin = json.load(open("json/orchestration.json"))
     model = json.load(open("json/model.json"))
@@ -483,7 +485,7 @@ def trueagent(prompt, images):
         global rtrt
         sendimahes(images)
 
-    prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} "
+    prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
     response = client.chat.send(
             model= prfmodel,
             messages=[{"role": "user", "content": prmpt}],
@@ -580,3 +582,16 @@ def trueagent(prompt, images):
     return rspns, tokenin, tokencomp, tokentt
 
 
+def cntxmnger(dbname):
+    ffgf = contextmanaher(dbname)
+    prmpt = f"Make a detailed story of what this people wanna do {ffgf} return in a string"
+
+    response = client.chat.send(
+            model= prfmodel,
+            messages=[{"role": "user", "content": prmpt}],
+            max_tokens= tokebnsss
+        )
+
+    ser = response.choices[0].message.content
+
+    return ser

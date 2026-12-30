@@ -332,7 +332,7 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     tokentt3  = response.usage.total_tokens
                    
            
-    if crnt2 == 5:
+    if crnt3naah == 5:
         return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
                         
            
@@ -482,8 +482,14 @@ def trueagent(prompt):
   
 
 
-    with open(yl1, yl2, ylm, "w", encoding="utf-8") as fih:
-        json.dump(ret, fih, indent=4)
+    with open(yl1, "w", encoding="utf-8") as fih1:
+        json.dump(ret, fih1, indent=4)
+
+    with open( yl2, "w", encoding="utf-8") as fih2:
+            json.dump(ret, fih2, indent=4)
+
+    with open(ylm, "w", encoding="utf-8") as fih3:
+            json.dump(ret, fih3, indent=4)
 
     jb1 = dt["job1"]
     jb2 = dt["job2"]

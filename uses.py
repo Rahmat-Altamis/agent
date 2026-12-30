@@ -88,7 +88,30 @@ def sesssions(prompt, dbname = None, dbtk = None):
     else:
         return rspnse 
     
-    
+
+def clear(dbname, dbtkname):
+    wr = sqlite3.connect(dbname)
+    wddeded = sqlite3.connect(dbtkname)
+    erede = wr.cursor()
+
+    erede.execute("DELETE FROM messages")
+    wr.commit()
+    erede.execute("VACUUM")
+    wr.close()
+
+    trtr = wddeded.cursor()
+    trtr.execute("DELETE FROM messages")
+    wddeded.commit()
+    trtr.execute("VACUUM")
+    wddeded.close()
+
+    rttrn="CLEANED!"
+    return rttrn
+
+
+
+
+
 def changeprofider(urlink, keyes, model):
      servicekey = json.load(open("key.json"))
      key = servicekey["hcai"]
@@ -97,7 +120,25 @@ def changeprofider(urlink, keyes, model):
      with open("key.json", "r", encoding="utf-8") as ftt:
         ttt = json.load(ftt)
 
-        ttt["hcai"] = keyes
+        if keyes is None:
+            ttt["url"] = urlink
+            ttt["prefermodel"] = model
+
+        if urlink is None:
+            ttt["keyes"]=keyes
+            ttt["model"]=model
+
+        if model is None:
+             ttt["hcai"]=keyes
+             ttt["url"] = urlink
+
+        if keyes and urlink is None:
+             ttt["model"]=model
+        if keyes and model is None:
+            ttt["url"]=urlink
+
+        if model and urlink is None:
+            ttt["hcai"]=keyes
         ttt["url"] = urlink
         ttt["prefermodel"] = model
 

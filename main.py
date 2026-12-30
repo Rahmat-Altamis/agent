@@ -12,9 +12,9 @@ import requests
 
 from openai import OpenAI
 
-servicekey = json.load(open("key.json"))
-template = json.load(open("prompt.json"))
-yolotemplate = json.load(open("yolo.json"))
+servicekey = json.load(open("json/key.json"))
+template = json.load(open("json/prompt.json"))
+yolotemplate = json.load(open("json/yolo.json"))
 ussrpath= servicekey["pathes"] 
 key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
@@ -80,7 +80,7 @@ def responseais(ussrtext):
                         )
 
             result = process.stdout
-            with open("logs.json", "w", encoding="utf-8") as logss:
+            with open("json/logs.json", "w", encoding="utf-8") as logss:
                 json.dump(result, logss, indent=4)
 
 
@@ -96,7 +96,7 @@ def responseais(ussrtext):
             with open(pathes, "w", encoding="utf-8") as fff:
                     fff.write(cod.strip())
                     
-            with open("logses.json", "w", encoding="utf-8") as logses:
+            with open("json/logses.json", "w", encoding="utf-8") as logses:
                                 json.dump(loadser, logses, indent=4)
                      
             return rspnse, tokenin, tokencomp,tokentt
@@ -107,8 +107,8 @@ def yolo(ussr):
     workspace.mkdir(parents=True, exist_ok=True)
 
     while True:
-            slog = json.load(open("yolologs.json"))
-            logssssss = json.load(open("yolo.json"))
+            slog = json.load(open("json/yolologs.json"))
+            logssssss = json.load(open("json/yolo.json"))
             stout = slog["stdout"]
             ster = slog["stderr"]
             rtrn = slog["rtrncode"]
@@ -146,12 +146,12 @@ def yolo(ussr):
                     trmnl = "&&".join(trmnl)
                     result = subprocess.run(trmnl ,shell=True, cwd=workspace, capture_output=True, text=True)
 
-                    daa = json.load(open("yolologs.json"))
+                    daa = json.load(open("json/yolologs.json"))
                     daa["stdout"].append(result.stdout)
                     daa["stderr"].append(result.stderr)
                     daa["returncode"].append(result.returncode)
 
-                    with open("yolologs.json", "w", encoding="utf-8") as fes:
+                    with open("json/yolologs.json", "w", encoding="utf-8") as fes:
                          json.dump(daa, fes, indent=4, ensure_ascii=False)
 
             for ame, cod, in zip(cdnm, ctbi, strict=True):
@@ -166,14 +166,14 @@ def yolo(ussr):
             with open(pathes, "w", encoding="utf-8") as fff:
                     fff.write(cod.strip())
                     
-            with open("logses.json", "w", encoding="utf-8") as logses:
+            with open("json/logses.json", "w", encoding="utf-8") as logses:
                                 json.dump(ldser, logses, indent=4)
                      
             return rspnse, tokenin, tokencomp,tokentt
 
 def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
-    logssssss = json.load(open("yolo.json"))
+    logssssss = json.load(open("json/yolo.json"))
     stout = slog["stdout"]
     ster = slog["stderr"]
     rtrn = slog["rtrncode"]
@@ -212,7 +212,7 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
             trmnl = "&&".join(trmnl)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
-            daa = json.load(open("yolologs.json"))
+            daa = json.load(open("json/yolologs.json"))
             daa["stdout"].append(result.stdout)
             daa["stderr"].append(result.stderr)
             daa["returncode"].append(result.returncode)
@@ -302,7 +302,7 @@ def ask_with_search(question):
 
 def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
-    logssssss = json.load(open("yolo.json"))
+    logssssss = json.load(open("json/yolo.json"))
     stout = slog["stdout"]
     ster = slog["stderr"]
     rtrn = slog["rtrncode"]
@@ -341,7 +341,7 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
             trmnl = "&&".join(trmnl)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
-            daa = json.load(open("yolologs.json"))
+            daa = json.load(open("json/yolologs.json"))
             daa["stdout"].append(result.stdout)
             daa["stderr"].append(result.stderr)
             daa["returncode"].append(result.returncode)
@@ -369,7 +369,7 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
 
 def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
-    logssssss = json.load(open("yolo.json"))
+    logssssss = json.load(open("json/yolo.json"))
     stout = slog["stdout"]
     ster = slog["stderr"]
     rtrn = slog["rtrncode"]
@@ -408,7 +408,7 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
             trmnl = "&&".join(trmnl)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
-            daa = json.load(open("yolologs.json"))
+            daa = json.load(open("json/yolologs.json"))
             daa["stdout"].append(result.stdout)
             daa["stderr"].append(result.stderr)
             daa["returncode"].append(result.returncode)
@@ -436,8 +436,8 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     
 def trueagent(prompt):
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
-    violin = json.load(open("orchestration.json"))
-    model = json.load(open("model.json"))
+    violin = json.load(open("json/orchestration.json"))
+    model = json.load(open("json/model.json"))
     mdl1 = model["mdl1"]
     mdl2 = model["mdl2"]
     mdl3 = model["mdl3"]
@@ -468,14 +468,14 @@ def trueagent(prompt):
     "stdin": []
     }
 
-    yolologs1 = dbsession("00001.json")
+    yolologs1 = dbsession("json/00001.json")
     yl1 = yolologs1
-    yolologs2 = dbsession("0000000001.json")
+    yolologs2 = dbsession("json/0000000001.json")
     yl2 = yolologs2
-    yolologsmain = dbsession("000000000001.json")
+    yolologsmain = dbsession("json/000000000001.json")
     ylm = yolologsmain
-    yolologsbake = dbsession("001.json")
-    yolologs3 = dbsession("000000001.json")
+    yolologsbake = dbsession("json/001.json")
+    yolologs3 = dbsession("json/000000001.json")
     yl3= yolologs3
     search = dt["websearch"]
 

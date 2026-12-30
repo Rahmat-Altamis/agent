@@ -4,6 +4,9 @@ from main import yolo
 import pathlib
 from pathlib import Path
 import json
+import subprocess
+import requests
+
 
 def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
@@ -113,8 +116,8 @@ def clear(dbname, dbtkname):
 
 
 def changeprofider(urlink, keyes, model):
-    servicekey = json.load(open("key.json"))
-    modelist = json.load(open("models.json"))
+    servicekey = json.load(open("json/key.json"))
+    modelist = json.load(open("json/models.json"))
     key = servicekey["hcai"]
     mdfffrfrf = modelist["model"]
     model = servicekey["prefermodel"]
@@ -123,7 +126,7 @@ def changeprofider(urlink, keyes, model):
          global ffffffff
          ffffffff = "model is probably not valid you could update models.json do avoid this"
 
-    with open("key.json", "r", encoding="utf-8") as ftt:
+    with open("json/key.json", "r", encoding="utf-8") as ftt:
         ttt = json.load(ftt)
 
         if keyes is None:
@@ -151,12 +154,31 @@ def changeprofider(urlink, keyes, model):
             ttt["url"] = urlink
             ttt["prefermodel"] = model
 
-        with open("key.json", "w", encoding="utf-8") as file:
+        with open("json/key.json", "w", encoding="utf-8") as file:
             json.dump(ttt, file, indent=4, ensure_ascii=False)
 
         secccucece = f"variable is inputted {ffffffff}"
         return secccucece
         
-        
+def modelupdt():
+    rslt = subprocess.run(["curl https://ai.hackclub.com/proxy/v1/models"], capture_output=True, text=True)
+
+    dt= rslt.json()
+
+    models = {
+    "model": [
+        item["id"]
+        for item in rslt["dt"]
+    ]
+    }
+
+    
+    with open("json/models.json", "w") as file:
+        json.dump(models, file, indent=4)
+
+
+
+
+
 
 

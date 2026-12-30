@@ -6,7 +6,7 @@ from discord import app_commands
 from uses import sesssions
 from uses import clear
 from uses import changeprofider
-with open("key.json", "r") as key:
+with open("json/key.json", "r") as key:
     dta = json.load(key)
 
 did = dta["dcid"]
@@ -20,14 +20,14 @@ bot = commands.Bot(
     command_prefix="?",
     intents=intents
 )
-@bot.command()
-async def hstr(ctx, limit: int =10):
-    if not ctx.channel.permissions_for(ctx.guild.me).read_message_history:
+#    @bot.command()
+#    async def hstr(ctx, limit: int =10):
+#        if not ctx.channel.permissions_for(ctx.guild.me).read_message_history:
+
 
 @bot.tree.command(name="ping", description="ping the bot")
-async def ping(interaction: discord):
+async def ping(interaction: discord.Interaction):
     await interaction.response.send_message("PING!")
-
 @bot.event
 async def tagged(message):
     if message.author.bot:
@@ -54,7 +54,7 @@ async def replied(message):
 
             await message.reply(f"{rspnse}")
 
-@bot.tree.command(name="clearmessage," description=" (for more faster and less context use)")
+@bot.tree.command(name="clearmessage", description="for more faster and less context use")
 async def clr(interaction: discord.interactions, password: int):
     usid = interaction.User.id
 
@@ -84,7 +84,9 @@ async def proviv (interaction: discord.interactions, token: str | None = None, u
         return
     
 
-    changeprofider(urllls, token, modelll)    
+    bruuhuhuhu = changeprofider(urllls, token, modelll)    
+    await interaction.response.send_message(f"variable changed for {urllls} token and {modelll}, with response of {bruuhuhuhu}")
+    return
 
     
     

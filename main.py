@@ -9,7 +9,8 @@ import shlex
 from pathlib import Path
 import os
 import requests
-
+import requests
+import base64
 from openai import OpenAI
 
 servicekey = json.load(open("json/key.json"))
@@ -101,6 +102,43 @@ def responseais(ussrtext):
                      
             return rspnse, tokenin, tokencomp,tokentt
 
+
+
+def encode_image(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+def sendimahes(image):
+    image_data = encode_image(f"{image}")
+    skey = json.load(open("json/model.json"))
+    ggg = skey["image"]
+    response = requests.post(
+    {urllllll},
+    headers={
+        f"Authorization": {key},
+        "Content-Type": "application/json"
+    },
+    json={
+        "model": ggg,
+        "messages": [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "describe this image in detailed orientation"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}"
+                    }
+                }
+            ]
+        }]
+        }
+    )
+
+    result = response.json()
+    rtrt = (result["choices"][0]["message"]["content"])
+
+    return rtrt
 
 def yolo(ussr):
     workspace = (Path(__file__).parent / ussrpath).resolve()
@@ -434,22 +472,26 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
                     
-def trueagent(prompt):
+def trueagent(prompt, images):
     home = subprocess.run(["ls", "-la"], cwd=Path.home())
     violin = json.load(open("json/orchestration.json"))
     model = json.load(open("json/model.json"))
     mdl1 = model["mdl1"]
     mdl2 = model["mdl2"]
     mdl3 = model["mdl3"]
-    prmpt = f"{prompt} always response in a json string with template from {violin}"
+    if images is not None:
+        global rtrt
+        sendimahes(images)
+
+    prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} "
     response = client.chat.send(
             model= prfmodel,
-            messages=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": prmpt}],
             max_tokens= tokebnsss
         )
     ser = response.choices[0].message.content
     dt = json.loads(ser)
-    rspns = dt["rspnse"]
+    rspns1 = dt["rspnse"]
     plan = dt["plan"]
     chema = dt["chema"]
 
@@ -467,6 +509,7 @@ def trueagent(prompt):
     "rtrncode": [],
     "stdin": []
     }
+
 
     yolologs1 = dbsession("json/00001.json")
     yl1 = yolologs1
@@ -499,12 +542,12 @@ def trueagent(prompt):
         trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
         global rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
     if jb1 is not None:
-        agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake)
+        agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake, plan, chema)
 
         global rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
 
     if jb2 is not None:
-        agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake)
+        agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake, plan, chema)
         global rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
     if search is not None:
@@ -531,5 +574,9 @@ def trueagent(prompt):
     tokentt = tokent + tokentt1 + tokentt2 +tokentt3 + tokenanstot
         
     rspns = ronse.choices[0].message.content
+
+
+
     return rspns, tokenin, tokencomp, tokentt
-    
+
+

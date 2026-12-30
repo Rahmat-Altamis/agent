@@ -6,6 +6,10 @@ from pathlib import Path
 import json
 import subprocess
 import requests
+from main import trueagent
+from main import yolo
+from main import responseais
+
 
 
 def dbsession(fth: str) -> Path:
@@ -92,6 +96,7 @@ def sesssions(prompt, dbname = None, dbtk = None):
         return rspnse 
     
 
+
 def clear(dbname, dbtkname):
     wr = sqlite3.connect(dbname)
     wddeded = sqlite3.connect(dbtkname)
@@ -119,6 +124,7 @@ def changeprofider(urlink, keyes, model):
     servicekey = json.load(open("json/key.json"))
     modelist = json.load(open("json/models.json"))
     key = servicekey["hcai"]
+    global mdfffrfrf
     mdfffrfrf = modelist["model"]
     model = servicekey["prefermodel"]
 
@@ -183,9 +189,43 @@ def piano(m1, m2, m3):
     m2= servicekey["m2"]
     m3= servicekey["m3"]
 
-    ttttt = "model setted for m1 m2 and m3"
+    if m1 or m2 or m3 not in mdfffrfrf:
+        rffrfr= "model might not in database and could invite an error if you think this is a mistake update the models database"
+        
+
+    with open("json/model.json", "w") as file:
+        json.dump(m1, m2, m3, file, indent=4)
+    ttttt = f"model setted for m1 m2 and m3{rffrfr}"
     return ttttt
 
+
+def contextmanaher(dbname):
+    conn = sqlite3.connect(f"{dbname}")
+    conn.row_factory = sqlite3.Row
+    cefdef = conn.cursor()
+
+    cefdef.execute("SELECT id, sender, content FROM messages ORDER BY id ASC")
+
+    rt = [dict(row) for row in cefdef.fetchall()]
+    conn.close()
+
+    jsn = json.dumps(rt, indent=4)
+
+    return jsn
+
+def tokenmanaher(dbtkname):
+    conn = sqlite3.connect(f"{dbtkname}")
+    conn.row_factory = sqlite3.Row
+    fgh = conn.cursor
+
+    fgh.execute("SELECT id, tokenin, tokencomp, tokentt FROM messages ORDER BY id")
+
+    rw = [dict(row) for row in fgh.fetchall()]
+    conn.close
+
+    jsn = json.dumps(rw, indent=4)
+
+    return jsn    
 
 
 

@@ -6,6 +6,7 @@ from discord import app_commands
 from uses import sesssions
 from uses import clear
 from uses import changeprofider
+from uses import piano
 with open("json/key.json", "r") as key:
     dta = json.load(key)
 
@@ -87,6 +88,20 @@ async def proviv (interaction: discord.interactions, token: str | None = None, u
     bruuhuhuhu = changeprofider(urllls, token, modelll)    
     await interaction.response.send_message(f"variable changed for {urllls} token and {modelll}, with response of {bruuhuhuhu}")
     return
+
+@bot.tree.command(name="agentorchestra", description="change the model in orchestration")
+async def fegfufh (interaction: discord.interactions, m1=str, m2=str, m3=str):
+    usid= interaction.user.id
+
+    if usid is not did:
+        f="mate you dont have any authorize to change things in here"
+        await interaction.response.send_message(f"{f}")
+
+    p= piano(m1, m2, m3)
+    
+    await interaction.response.send_message(f"model sett for m1 m2 and m3 in orchestration{p}")
+
+
 
     
     

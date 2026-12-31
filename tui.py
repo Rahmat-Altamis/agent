@@ -1,44 +1,39 @@
 from textual.app import App, ComposeResult
-from textual.widgets import Header, Footer, Static, Button
+from textual.containers import Horizontal
+from textual.widgets import Button, Input, Label
 
-class CounterApp(App):
-    """A simple interactive TUI counter."""
+prjkname = "HEI ANTEK ANTEK ASING"
 
-    # Optional: Inline CSS to style and center your widgets
+class CustomInputApp(App):
     CSS = """
-    Screen {
-        align: center middle;
+    #input-bar {
+        dock: bottom;
+        height: auto;
     }
-    #count {
-        margin-bottom: 1;
-        text-style: bold;
+
+    #input-bar Input {
+        width: 1fr;  /* Takes up all remaining space on the left */
     }
-    Button {
-        margin: 0 1;
-    }
+
+    #right-text {
+        color: $text-muted;
+        padding-right: 1;
+        }
+
+    #text {
+        dock: top;
+        position: center;
+        height: auto;
+        }
     """
 
     def compose(self) -> ComposeResult:
-        """Create child widgets for the app."""
-        yield Header()
-        yield Static("Count: 0", id="count")
-        yield Button("Add One", id="add", variant="success")
-        yield Button("Reset", id="reset", variant="error")
-        yield Footer()
-
-    def on_mount(self) -> None:
-        """Initialize state when the app starts."""
-        self.count = 0
-
-    def on_button_pressed(self, event: Button.Pressed) -> None:
-        """Handle button clicks."""
-        if event.button.id == "add":
-            self.count += 1
-        elif event.button.id == "reset":
-            self.count = 0
-        
-        # Update the text display widget
-        self.query_one("#count", Static).update(f"Count: {self.count}")
+        with Horizontal(id="input-bar"):
+            yield Label(prjkname, id="text")
+            yield Input(placeholder="Type your text here")
+            yield Label("ctrl + q to exit", id="right-text")
+            yield Button("Send", variant="primary")
 
 if __name__ == "__main__":
-    CounterApp().run()
+    app = CustomInputApp()
+    app.run()

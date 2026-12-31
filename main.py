@@ -12,7 +12,7 @@ import requests
 import requests
 import base64
 from openai import OpenAI
-from uses import contextmanaher
+
 
 servicekey = json.load(open("json/key.json"))
 template = json.load(open("json/prompt.json"))
@@ -639,7 +639,8 @@ def trueagent(prompt, images, dbname, dkname = None):
 
 
 def cntxmnger(dbname):
-    ffgf = contextmanaher(dbname)
+    from uses import sessopmcontextmanager
+    ffgf = sessopmcontextmanager(dbname)
     prmpt = f"Make a detailed story of what this people wanna do {ffgf} return in a string"
 
     response = client.chat.send(

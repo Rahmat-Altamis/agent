@@ -59,11 +59,13 @@ edt.execute("""CREATE TABLE IF NOT EXISTS messages (
 
             
 def sesssions(prompt, dbname = None, dbtk = None):
-    cevname = json.load(open("json/convename.json"))
-    convoname = cevname(["names"][n])
-    rspnssssss = tokenvalid()
-    if rspnssssss == 0:
-        return("token in valid")
+    global write, wrte, ns,tkns
+#    cevname = json.load(open("json/convename.json"))
+#    n = 1
+#    convoname = cevname(["names"][n])
+#    rspnssssss = tokenvalid()
+#    if rspnssssss == 0:
+#        return("token in valid")
 
     if dbname is None:
         global ns
@@ -86,19 +88,20 @@ def sesssions(prompt, dbname = None, dbtk = None):
 
     def tksm(tokenin, tokencomp, tokentt):
         wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?, ?)",(tokenin, tokencomp, tokentt))
+        wrte.commit()
     
 
     def sm(sender, content):
         write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
-
+        wrte.commit()
     sm("user", prompt)
     rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt)
     sm("AI", rspnse)
 
     tksm(tokenin, tokencomp, tokentt)
 
-    if dbname & dbtk is None:
-        return rspnse, ns, tkns, convona
+    if dbname is None and dbtk is None:
+        return rspnse, ns, tkns,
 
     else:
         return rspnse 
@@ -134,7 +137,8 @@ def changeprofider(urlink, keyes, model):
     key = servicekey["hcai"]
     global mdfffrfrf
     mdfffrfrf = modelist["model"]
-    model = servicekey["prefermodel"]
+    if model is None:
+        model = servicekey["prefermodel"]
 
     if model not in mdfffrfrf:
          global ffffffff
@@ -207,7 +211,7 @@ def piano(m1, m2, m3):
     return ttttt
 
 
-def contextmanaher(dbname):
+def sessopmcontextmanager(dbname):
     conn = sqlite3.connect(f"{dbname}")
     conn.row_factory = sqlite3.Row
     cefdef = conn.cursor()

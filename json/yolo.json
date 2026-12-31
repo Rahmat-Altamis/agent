@@ -1,10 +1,11 @@
 {
-    "response": "I created a basic Discord bot and prepared its main Python file. I will now install dependencies and test whether it runs correctly.",
-    "logs": ["Created main.py containing the Discord bot initialization and command handlers.","Previous execution failed because the discord library was not installed."],
-    "terminal": ["python -m pip install discord.py","python main.py"],
-    "logses": ["The project is not finished yet because the previous execution failed due to a missing dependency.","Dependencies have now been installed, but the bot still needs to be tested."],
+    "response": "basic response for human to read",
+    "logs": ["technically detailed story of what you did"],
+    "terminal": ["commands you give"],
+    "logses": ["tell the condition"],
     "current": 0,
-    "codetobeinputted": ["import discord\n\nclient = discord.Client(intents=discord.Intents.default())\n\n@client.event\nasync def on_ready():\n    print(f'Logged in as {client.user}')\n\nclient.run('YOUR_BOT_TOKEN')"],
-    "codename": ["main.py"],
-    "terminalyorno": 5
+    "codetobeinputted": ["code you inputted/generated"],
+    "codename": ["code name"],
+    "terminalyorno": 5,
+    "explain":"give current more than 3 if its done and if you response terminalyorno more than 4 its mean you need terminal less than that 3 means you dont need terminal, same for current if uder 3 means its not done yet"
 }

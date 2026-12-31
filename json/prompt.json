@@ -1,16 +1,17 @@
 
 {
-    "response": "I created a basic Discord bot using Python and discord.py. It responds to the ping command with pong.",
+    "response": "response for human to read",
     "codetobeinputted": [
-        "import discord\nfrom discord.ext import commands\n\nbot = commands.Bot(command_prefix=\"!\", intents=discord.Intents.default())\n\n@bot.event\nasync def on_ready():\n    print(f\"Logged in as {bot.user}\")\n\n@bot.command()\nasync def ping(ctx):\n    await ctx.send(\"Pong!\")\n\nbot.run(\"YOUR_BOT_TOKEN\")"
+        "code you generated"
     ],
     "codetype": [
-        "python"
+        "code type you generated"
     ],
     "codename": [
-        "main.py"
+        "code name you generated"
     ],
     "codemany": 1,
     "terminalyorno": 0,
-    "terminaloptional": []
+    "terminaloptional": [],
+    "explain":"codemany is for how many code you have generated, and terminal yorno 0 for no and 1 or more for yes. put the commands in terminaloptional if there is a command you want to run"
 }

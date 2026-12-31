@@ -11,6 +11,7 @@ from main import yolo
 from main import responseais
 from main import cntxmnger
 from main import tokenvalid
+import re
 
 gghy = json.load(open("json/key.json"))
 keyeeees = gghy["hcai"]
@@ -23,6 +24,23 @@ def dbsession(fth: str) -> Path:
         while (parent / f"{cm}{suff}").exists():
             cm += 1
         return parent / f"{cm}{suff}"
+
+def dbtksessionsss(fth: str) -> Path:
+    path = Path(fth)
+    parent = path.parent
+    suff = path.suffix
+
+    match = re.match(r"(\d+)(.*)", path.stem)
+
+    cm = int(match.group(1))
+    suffix = match.group(2)
+
+    while (parent / f"{cm}{suffix}{suff}").exist():
+        cm += 1
+
+    return parent / f"{cm}{suffix}{suff}"
+
+
 
 ns = dbsession("1.db")
 sessionname= ns
@@ -58,14 +76,14 @@ edt.execute("""CREATE TABLE IF NOT EXISTS messages (
 
 
             
-def sesssions(prompt, dbname = None, dbtk = None):
+def sesssions(prompt, images, dbname = None, dbtk = None,):
     global write, wrte, ns,tkns
 #    cevname = json.load(open("json/convename.json"))
 #    n = 1
 #    convoname = cevname(["names"][n])
-#    rspnssssss = tokenvalid()
-#    if rspnssssss == 0:
-#        return("token in valid")
+    rspnssssss = tokenvalid()
+    if rspnssssss == 0:
+        return("token in valid")
 
     if dbname is None:
         global ns
@@ -78,7 +96,7 @@ def sesssions(prompt, dbname = None, dbtk = None):
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         sender TEXT NOT NULL, content TEXT NOT NULL)""")
         global tkns
-        tkns = dbtksession("000001.db")
+        tkns = dbtksessionsss("1a.db")
 
         wrte = sqlite3.connect(f"{tkns}")
         edt = wrte.cursor()
@@ -95,7 +113,7 @@ def sesssions(prompt, dbname = None, dbtk = None):
         write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
         wrte.commit()
     sm("user", prompt)
-    rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt)
+    rspnse, tokenin, tokencomp,tokentt = main.trueagent(prompt, images, dbname, dbtk)
     sm("AI", rspnse)
 
     tksm(tokenin, tokencomp, tokentt)

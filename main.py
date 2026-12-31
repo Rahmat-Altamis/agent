@@ -51,22 +51,15 @@ def convename(prompt):
     return responseais.choices[0].message.content
 
 def tokenvalid():
-    prompt = "response 1 if answer"
-
-    response =client.chat.send(
-          model= "prime-intellect/intellect-4:free",
-          messages=[{"role": "user", "content": prompt}],
-    )
-
-    ldress = response.choices[0].message.content
-
-    if ldress == 1:
-        rspns=1
-        return rspns
-
-    else:
-        pgehtui = 0
-        return pgehtui
+    payload = '{"model": "prime-intellect/intellect-4:free","messages": [{"role": "user", "content": "Hello!"}]}'
+    result = subprocess.run(
+        ["curl", "-s", "https://ai.hackclub.com/proxy/v1/chat/completions",
+        "-H", f"Authorization: Bearer {key}",
+        "-H", "Content-Type: application/json",
+        "-d", payload],
+        capture_output=True, text=True,
+        )
+    return 1 if result.returncode == 0 and '"error"' not in result.stdout else 0
 
 def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
@@ -533,6 +526,7 @@ def trueagent(prompt, images, dbname, dkname = None):
             max_tokens= tokebnsss
         )
     ser = response.choices[0].message.content
+
     dt = json.loads(ser)
     rspns1 = dt["rspnse"]
     plan = dt["plan"]

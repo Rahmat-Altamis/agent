@@ -1,9 +1,18 @@
 from uses import sesssions
+import json
+with open("example.md", "r", encoding="utf-8") as file:
+  content = file.read()
 
-prompt = "check my ssd please is it full or not"
-dbname = "1.db"
-dbtkname = "000001.db"
+promptss = "roast my pc spec currently"
 
-tttt = sesssions(prompt, dbname, dbtkname)
+tttt = sesssions(
+    prompt=promptss,
+    images=None,
+    dbname="1.db",
+    dbtk="1a.db"
+)
+
+
+
 
 print(tttt)

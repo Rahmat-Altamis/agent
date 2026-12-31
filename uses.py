@@ -10,9 +10,10 @@ from main import trueagent
 from main import yolo
 from main import responseais
 from main import cntxmnger
+from main import tokenvalid
 
-
-
+gghy = json.load(open("json/key.json"))
+keyeeees = gghy["hcai"]
 def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
         suff = Path(fth).suffix
@@ -58,6 +59,10 @@ edt.execute("""CREATE TABLE IF NOT EXISTS messages (
 
             
 def sesssions(prompt, dbname = None, dbtk = None):
+    rspnssssss = tokenvalid()
+    if rspnssssss == 0:
+        return("token in valid")
+
     if dbname is None:
         global ns
         ns = dbsession("1.db")

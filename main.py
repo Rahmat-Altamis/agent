@@ -41,6 +41,24 @@ worker1 = OpenRouter(
     server_url=urllllll,
 )
 
+def tokenvalid():
+    prompt = "response 1 if answer"
+
+    response =client.chat.send(
+          model= "prime-intellect/intellect-4:free",
+          messages=[{"role": "user", "content": prompt}],
+    )
+
+    ldress = response.choices[0].message.content
+
+    if ldress == 1:
+        rspns=1
+        return rspns
+
+    else:
+        pgehtui = 0
+        return pgehtui
+
 def dbsession(fth: str) -> Path:
         parent = Path(fth).parent
         suff = Path(fth).suffix

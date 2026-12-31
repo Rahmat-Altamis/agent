@@ -7,5 +7,11 @@
     "codetobeinputted": ["code you inputted/generated"],
     "codename": ["code name"],
     "terminalyorno": 5,
-    "explain":"give current more than 3 if its done and if you response terminalyorno more than 4 its mean you need terminal less than that 3 means you dont need terminal, same for current if uder 3 means its not done yet"
+    "explain":"give current more than 3 if its done and if you response terminalyorno more than 4 its mean you need terminal less than that 3 means you dont need terminal, same for current if uder 3 means its not done yet",
+    "_instructions": [
+    "codename and codetobeinputted must ALWAYS be lists of equal length, paired by index. If this step writes no files, set both to [] — this also applies when this step only runs terminal commands",
+    "terminal must always be a list of strings. If you still need terminal output before you can answer (checking IP address, files, running tests), set terminalyorno=5 and current=0, put the command in terminal, and write no files in that step",
+    "only set current=5 when the final answer is ready and no more terminal is needed. In that final step set terminal=[], terminalyorno=0, codename=[], codetobeinputted=[] and put the answer in response",
+    "use only the LAST entry of previous stdout as the result of your last terminal command; earlier entries are leftovers from previous tasks, ignore them. If it failed or is empty, say you could not determine it instead of guessing"
+]
 }

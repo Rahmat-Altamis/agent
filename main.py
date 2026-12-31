@@ -515,7 +515,7 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     
 def trueagent(prompt, images, dbname, dkname = None):
     context = cntxmnger(dbname)
-    home = Path.home()
+    home = os.path.expanduser("~")
     violin = json.load(open("json/orchestration.json"))
     model = json.load(open("json/model.json"))
     mdl1 = model["m1"]

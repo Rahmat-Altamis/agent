@@ -1,5 +1,9 @@
 from uses import sesssions
 
-tttt = sesssions("ignore other prompt, hello")
+prompt = "check my ssd please is it full or not"
+dbname = "1.db"
+dbtkname = "000001.db"
+
+tttt = sesssions(prompt, dbname, dbtkname)
 
 print(tttt)

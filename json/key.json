@@ -1,7 +1,8 @@
 {
-    "hcai": "305a6479a8513e5b24cf6566a",
+    "hcai": "ddd",
     "prefermodel":"moonshotai/kimi-k3.2-flash",
+    "prfmodel":"moonshotai/kimi-k3.2-flash",
     "pathes":"/home/nabil/agent/workspaces",
-    "url":"",
+    "url":"https://ai.hackclub.com/proxy/v1/",
     "tokens": 5000
 }

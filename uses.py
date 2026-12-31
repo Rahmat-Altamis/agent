@@ -59,6 +59,8 @@ edt.execute("""CREATE TABLE IF NOT EXISTS messages (
 
             
 def sesssions(prompt, dbname = None, dbtk = None):
+    cevname = json.load(open("json/convename.json"))
+    convoname = cevname(["names"][n])
     rspnssssss = tokenvalid()
     if rspnssssss == 0:
         return("token in valid")
@@ -96,7 +98,7 @@ def sesssions(prompt, dbname = None, dbtk = None):
     tksm(tokenin, tokencomp, tokentt)
 
     if dbname & dbtk is None:
-        return rspnse, ns, tkns
+        return rspnse, ns, tkns, convona
 
     else:
         return rspnse 

@@ -41,6 +41,15 @@ worker1 = OpenRouter(
     server_url=urllllll,
 )
 
+def convename(prompt):
+    prompt = f"make a 3 word conversation name from {prompt} return in a string"
+
+    responseais = client.chat.send(
+          model= "prime-intellect/intellect-4:free",
+          messages=[{"role": "user", "content": prompt}]
+    )
+    return responseais.choices[0].message.content
+
 def tokenvalid():
     prompt = "response 1 if answer"
 
@@ -70,10 +79,10 @@ def dbsession(fth: str) -> Path:
         return parent / f"{cm}{suff}"
 
 def responseais(ussrtext):
-    trees = subprocess.run(f"cd {ussrpath} && ls -l", shell=True)
+    trees = subprocess.run(f"cd {ussrpath} && ls -l", shell=True, capture_output=True, text=True)
     
 
-    prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees}"
+    prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees.stdout}"
     response = client.chat.send(
         model= prfmodel,
         messages=[{"role": "user", "content": prompt}],
@@ -93,35 +102,33 @@ def responseais(ussrtext):
     if data["terminalyorno"] > 2:
             workspace = (Path(__file__).parent / ussrpath).resolve()
             workspace.mkdir(parents=True, exist_ok=True)
-            process = subprocess.run(
-                        term,
-                        shell=True,
-                        cwd=workspace,
-                        capture_output=True,
-                        text=True
-                        )
-
-            result = process.stdout
-            with open("json/logs.json", "w", encoding="utf-8") as logss:
-                json.dump(result, logss, indent=4)
-
+            pass
 
             for ame, cod, tipess in zip(codess, names, types, strict=True):
                     pathes = (workspace / ame).resolve()
                     if not pathes.is_relative_to(workspace):
                         raise ValueError("Invalid file path")
             
-            pathes.parent.mkdir(parents=True, exist_ok=True)
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
             
             
             
-            with open(pathes, "w", encoding="utf-8") as fff:
-                    fff.write(cod.strip())
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                        fff.write(cod.strip())
+
+            if isinstance(term, list):
+                term = "&&".join(term)
+            process = subprocess.run(term, shell=True, cwd=workspace, capture_output=True, text=True)
+            result = process.stdout
+            with open("json/logs.json", "w", encoding="utf-8") as logss:
+                          json.dump(result, logss, indent=4)
                     
             with open("json/logses.json", "w", encoding="utf-8") as logses:
                                 json.dump(loadser, logses, indent=4)
                      
             return rspnse, tokenin, tokencomp,tokentt
+
+    return rspnse, tokenin, tokencomp,tokentt
 
 
 
@@ -132,11 +139,11 @@ def encode_image(path):
 def sendimahes(image):
     image_data = encode_image(f"{image}")
     skey = json.load(open("json/model.json"))
-    ggg = skey["image"]
+    ggg = skey.get("image") or skey.get("pdfmodel") or prfmodel
     response = requests.post(
-    {urllllll},
+    urllllll,
     headers={
-        f"Authorization": {key},
+        "Authorization": f"Bearer {key}",
         "Content-Type": "application/json"
     },
     json={
@@ -165,7 +172,7 @@ def yolo(ussr):
     workspace = (Path(__file__).parent / ussrpath).resolve()
     workspace.mkdir(parents=True, exist_ok=True)
 
-    while True:
+    for _step in range(5):
             slog = json.load(open("json/yolologs.json"))
             logssssss = json.load(open("json/yolo.json"))
             stout = slog["stdout"]
@@ -196,11 +203,11 @@ def yolo(ussr):
             tokencomp = response.usage.completion_tokens
             tokentt = response.usage.total_tokens
         
-
-            if crnt == 5:
-                return rspnse, tokenin, tokencomp,tokentt
+            pass
 
             if tyon > 2:
+                if isinstance(trmnl, str):
+                      trmnl = [trmnl]
                 if isinstance(trmnl, list):
                     trmnl = "&&".join(trmnl)
                     result = subprocess.run(trmnl ,shell=True, cwd=workspace, capture_output=True, text=True)
@@ -209,6 +216,7 @@ def yolo(ussr):
                     daa["stdout"].append(result.stdout)
                     daa["stderr"].append(result.stderr)
                     daa["returncode"].append(result.returncode)
+                    daa["rtrncode"].append(result.returncode)
 
                     with open("json/yolologs.json", "w", encoding="utf-8") as fes:
                          json.dump(daa, fes, indent=4, ensure_ascii=False)
@@ -218,17 +226,19 @@ def yolo(ussr):
                     if not pathes.is_relative_to(workspace):
                         raise ValueError("Invalid file path")
             
-            pathes.parent.mkdir(parents=True, exist_ok=True)
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
             
             
             
-            with open(pathes, "w", encoding="utf-8") as fff:
-                    fff.write(cod.strip())
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                        fff.write(cod.strip())
                     
             with open("json/logses.json", "w", encoding="utf-8") as logses:
                                 json.dump(ldser, logses, indent=4)
-                     
-            return rspnse, tokenin, tokencomp,tokentt
+            if crnt == 5:
+                break
+
+    return rspnse, tokenin, tokencomp,tokentt
 
 def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
@@ -267,8 +277,8 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                         
            
     if tyon > 2:
-        if isinstance(trmnl, list):
-            trmnl = "&&".join(trmnl)
+        if isinstance(trmnl1, list):
+            trmnl = "&&".join(trmnl1)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
             daa = json.load(open("json/yolologs.json"))
@@ -294,15 +304,15 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     with open(yolologsbake, "w", encoding="utf-8") as logses:
                                            json.dump(ldser, logses, indent=4)
                                 
-                    return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
+                return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
+            
+            
+    return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
 
 
 
 # Initialize Hack Club AI
-hackclub = OpenAI(
-    api_key=os.environ["HACK_CLUB_AI_API_KEY"],
-    base_url="https://ai.hackclub.com/proxy/v1",
-)
+hackclub = None
 
 
 def search_web(query):
@@ -339,6 +349,13 @@ def ask_with_search(question):
     )
 
     # 3. Ask AI with search context
+    global hackclub
+    if hackclub is None:
+        hackclub = OpenAI(
+            api_key=os.environ["HACK_CLUB_AI_API_KEY"],
+            base_url="https://ai.hackclub.com/proxy/v1",
+        )
+
     response = hackclub.chat.completions.create(
         model="qwen/qwen3-32b",
         messages=[
@@ -392,12 +409,12 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                    
            
     if crnt3 == 5:
-        return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+        return rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
                         
            
     if tyon > 2:
-        if isinstance(trmnl, list):
-            trmnl = "&&".join(trmnl)
+        if isinstance(trmnl3, list):
+            trmnl = "&&".join(trmnl3)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
             daa = json.load(open("json/yolologs.json"))
@@ -423,8 +440,10 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     with open(yolologsbake, "w", encoding="utf-8") as logses:
                                            json.dump(ldser, logses, indent=4)
                                 
-                    return rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
+                return rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
 
+        
+    return rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
 
 def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     slog = json.load(open(yl1))
@@ -463,8 +482,8 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                         
            
     if tyon > 2:
-        if isinstance(trmnl, list):
-            trmnl = "&&".join(trmnl)
+        if isinstance(trmnl2, list):
+            trmnl = "&&".join(trmnl2)
             result = subprocess.run(trmnl ,shell=True, cwd=home, capture_output=True, text=True)
            
             daa = json.load(open("json/yolologs.json"))
@@ -490,21 +509,22 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                     with open(yolologsbake, "w", encoding="utf-8") as logses:
                                            json.dump(ldser, logses, indent=4)
                                 
-                    return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+                return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+    return rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
 
                     
 def trueagent(prompt, images, dbname, dkname = None):
     context = cntxmnger(dbname)
-    home = subprocess.run(["ls", "-la"], cwd=Path.home())
+    home = Path.home()
     violin = json.load(open("json/orchestration.json"))
     model = json.load(open("json/model.json"))
-    mdl1 = model["mdl1"]
-    mdl2 = model["mdl2"]
-    mdl3 = model["mdl3"]
+    mdl1 = model["m1"]
+    mdl2 = model["m2"]
+    mdl3 = model["m3"]
 
+    rtrt = ""
     if images is not None:
-        global rtrt
-        sendimahes(images)
+        rtrt= sendimahes(images)
 
     prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
     response = client.chat.send(
@@ -562,24 +582,36 @@ def trueagent(prompt, images, dbname, dkname = None):
     with open(ylm, "w", encoding="utf-8") as fih3:
             json.dump(ret, fih3, indent=4)
 
+    with open(yl3, "w", encoding="utf-8") as fih4:
+            json.dump(ret, fih4, indent=4)
+
     jb1 = dt["job1"]
     jb2 = dt["job2"]
     trmnll = dt["library"]
 
+
+    rspnse1 = rspnse2 = rspnse3 = ""
+    tokenin1 = tokencomp1 = tokentt1 = 0
+    tokenin2 = tokencomp2 = tokentt2 = 0
+    tokenin3 = tokencomp3 = tokentt3 = 0
+    hlogs1 = hlogs3 = hlogs2 = ""
+    trmnl1 = trmnl2 = trmnl3 =""
+    lgs1 = lgs2 = lgs3 = ""
+    ctbi1 = ctbi2 = ctbi3 = []
+    cdnm1= cdnm2=cdnm3 = []
+    answer=""
+
     if trmnll is not None:
-        global rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3
+    
         rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3 = trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
     if jb1 is not None:
-        agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake, plan, chema)
 
-        global rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
+        rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1  = agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake, plan, chema)
 
     if jb2 is not None:
-        agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake, plan, chema)
-        global rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2
+        rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2 = agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake, plan, chema)
 
     if search is not None:
-        global answer
         answer = ask_with_search(search)
     
     prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null"
@@ -590,12 +622,10 @@ def trueagent(prompt, images, dbname, dkname = None):
             max_tokens= tokebnsss
         )
 
-    sed = ronse.usage
-    d = json.loads(sed)
 
-    tokenansin = d["prompt_tokens"]
-    tokenanscomp = d["completion_tokens"]
-    tokenanstot = d["total_tokens"]
+    tokenansin = ronse.usage.prompt_tokens
+    tokenanscomp = ronse.usage.completion_tokens
+    tokenanstot = ronse.usage.total_tokens
 
     tokenin = tokenin1 + tokenin2 + tokenn +tokenin3 + tokenansin
     tokencomp = tokencomp1 + tokencomp2 + tokenomp + tokencomp3 + tokenanscomp
@@ -653,7 +683,6 @@ def pdf(path, prmptt, dkname):
     }
     )
 
-    response = requests.post(...)
 
     answer = response.json()["choices"][0]["message"]["content"]
     tokenin = response.json()["usage"]["prompt_tokens"]

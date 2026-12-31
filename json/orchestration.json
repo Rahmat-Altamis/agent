@@ -8,5 +8,5 @@
     "rspnse":"this is for the prompt sender would be shown before the plan",
     "websearch":"if you need to search input your quoery here the system will asnwer it input json none if no",
     "docs":"in case of user give a docs to be read but it here for the path put json none if not",
-    "docsprompt":"for the document what do you want to know from it? always put none if docs is none",
+    "docsprompt":"for the document what do you want to know from it? always put none if docs is none"
 }

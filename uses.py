@@ -15,7 +15,7 @@ import re
 
 gghy = json.load(open("json/key.json"))
 keyeeees = gghy["hcai"]
-def dbsession(fth: str) -> Path:
+def dbsession(fth: str):
         parent = Path(fth).parent
         suff = Path(fth).suffix
 
@@ -25,7 +25,7 @@ def dbsession(fth: str) -> Path:
             cm += 1
         return parent / f"{cm}{suff}"
 
-def dbtksessionsss(fth: str) -> Path:
+def dbtksessionsss(fth: str):
     path = Path(fth)
     parent = path.parent
     suff = path.suffix
@@ -85,7 +85,27 @@ def sesssions(prompt, images, dbname, dbtk,):
     if rspnssssss == 0:
         return("token in valid")
 
-    if dbname is None:
+    if dbname is not None:
+        global ns
+        ns = dbname
+        write = sqlite3.connect(f"{ns}")
+        edit = write.cursor()
+
+        edit.execute("""messages (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
+
+        global tkns
+        tkns = dbtk
+        writeddd = sqlite3.connect(f"{ns}")
+        edddd = writeddd.cursor()
+
+        edt.execute("""messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
+                                tokentt TEXT NOT NULL)""")
+
+
+
+    elif dbname is None:
         global ns
         ns = dbsession("1.db")
 
@@ -119,7 +139,7 @@ def sesssions(prompt, images, dbname, dbtk,):
     tksm(tokenin, tokencomp, tokentt)
 
     if dbname is None and dbtk is None:
-        return rspnse, ns, tkns,
+        return rspnse, ns, tkns
 
     else:
         return rspnse 

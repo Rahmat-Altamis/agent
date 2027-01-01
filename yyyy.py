@@ -2,13 +2,10 @@ from provider import provider
 from provider import chat
 import json
 from provider import provkeycheck
+from provider import aicalling
 
-tttttttt = provkeycheck()
-
-fff = json.load(open("prfmodel.json"))
-ffff = fff["prfmodel"]
-ttt = provider
-prompt = "hello"
-ttttt = chat(prompt, ttt, ffff)
-print(tttttttt)
-print(ttttt)
+fromfff = json.load(open("json/key.json"))
+model = fromfff["prfmodel"]
+prompt = "hello who are you"
+ttttt = aicalling(prompt, model)
+print(ttttt.choices[0].message.content)

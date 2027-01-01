@@ -13,6 +13,8 @@ import base64
 from openai import OpenAI
 from openrouter import openrouter
 from provider import chat
+from provider import aicalling
+from provider import provkeycheck
 
 orchestra = json.load(open("json/model.json"))
 m1 = orchestra["m1"]
@@ -35,10 +37,10 @@ modelllm = provider()
 
 
 def convename(prompt):
-    modellm = provider()
+    provkeycheck()
     prompt = f"make a 3 word conversation name from {prompt} return in a string"
 
-    responseais = chat(prompt, modellm, prfmodel)
+    responseais = aicalling(prompt, prfmodel)
     return responseais.choices[0].message.content
 
 def tokenvalid():
@@ -67,8 +69,8 @@ def responseais(ussrtext):
     
 
     prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees.stdout}"
-    modellm = provider()
-    response = chat(prompt, modellm, prfmodel)
+    provkeycheck()
+    response = aicalling(prompt, prfmodel)
     loadser = response.choices[0].message.content
     data = json.loads(loadser)
     rspnse = data["response"]
@@ -161,10 +163,10 @@ def yolo1(ussr):
             rtrn = slog["rtrncode"]
             stdin = slog["stdin"]
 
-            modellm = provider()
+            provkeycheck()
             prmpt = f"install the library from the {ussr} list,response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-            response = chat(prmpt, modellm, m1)
+            response = aicalling(prmpt, m1)
 
             ldser = response.choices[0].message.content
             dts = json.loads(ldser)
@@ -229,10 +231,10 @@ def yolo3(ussr):
             rtrn = slog["rtrncode"]
             stdin = slog["stdin"]
 
-            modellm = provider()
+            provkeycheck()
             prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-            response = chat(prmpt, modellm, m3)
+            response = aicalling(prmpt, m3)
 
             ldser = response.choices[0].message.content
             dts = json.loads(ldser)
@@ -297,9 +299,9 @@ def yolo2(ussr):
             rtrn = slog["rtrncode"]
             stdin = slog["stdin"]
 
-            modellm = provider()
+            provkeycheck()
             prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
-            response = chat(prmpt, modellm, m2)
+            response = aicalling(prmpt, m2)
 
             ldser = response.choices[0].message.content
             dts = json.loads(ldser)
@@ -360,10 +362,10 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     rtrn = slog["rtrncode"]
     stdin = slog["stdin"]
            
-    modellm = provider()       
+    provkeycheck()      
     prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-    response = chat(prmpt, modellm, prfmodel)
+    response = aicalling(prmpt, prfmodel)
            
     ldser = response.choices[0].message.content
     dts = json.loads(ldser)
@@ -492,10 +494,10 @@ def trmnl(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     rtrn = slog["rtrncode"]
     stdin = slog["stdin"]
            
-    modellm = provider()
+    provkeycheck
     prmpt = f"install library in this list:{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-    response = chat(prmpt, modellm, m3)
+    response = aicalling(prmpt, m3)
            
     ldser = response.choices[0].message.content
     dts = json.loads(ldser)
@@ -557,10 +559,10 @@ def agtnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
     rtrn = slog["rtrncode"]
     stdin = slog["stdin"]
            
-    modellm = provider()
+    provkeycheck()
     prmpt = f"{jb1} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
            
-    response = chat(prmpt, modellm, prfmodel)
+    response = aicalling(prmpt, prfmodel)
            
     ldser = response.choices[0].message.content
     dts = json.loads(ldser)
@@ -621,9 +623,9 @@ def trueagent(prompt, images, dbname, dkname = None):
     rtrt = ""
     if images is not None:
         rtrt= sendimahes(images)
-    modellm = provider()
+    provkeycheck()
     prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
-    response = chat(prompt, modellm, prfmodel)
+    response = aicalling(prompt, prfmodel)
     ser = response.choices[0].message.content
 
     dt = json.loads(ser)
@@ -734,10 +736,10 @@ def trueagent(prompt, images, dbname, dkname = None):
 def cntxmnger(dbname):
     from uses import sessopmcontextmanager
     ffgf = sessopmcontextmanager(dbname)
-    modellm = provider()
+    provkeycheck()
     prmpt = f"Make a detailed story of what this people wanna do {ffgf} return in a string"
 
-    response = chat(prmpt, modellm, prfmodel)
+    response = aicalling(prmpt, prfmodel)
     ser = response.choices[0].message.content
 
     return ser

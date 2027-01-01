@@ -1,0 +1,30 @@
+{
+  "project_root": "/home/nabil/agent/workspaces/projects/aerolab",
+  "team": {
+    "A": {
+      "role": "Aerodynamics Researcher",
+      "status": "assigned"
+    },
+    "B": {
+      "role": "CFD Engineer",
+      "status": "assigned"
+    },
+    "C": {
+      "role": "Backend Architect",
+      "status": "assigned"
+    },
+    "D": {
+      "role": "Mathematical Verification Engineer",
+      "status": "assigned"
+    },
+    "E": {
+      "role": "QA and Adversarial Reviewer",
+      "status": "scheduled for code and results review"
+    },
+    "F": {
+      "role": "Integration Engineer",
+      "status": "scheduled after independent module delivery"
+    }
+  },
+  "coordination_rule": "Worker output is untrusted until lead review; workers cannot edit agent runtime files and initial workers are read-only."
+}

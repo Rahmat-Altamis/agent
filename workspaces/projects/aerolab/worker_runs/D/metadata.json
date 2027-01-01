@@ -1,0 +1,16 @@
+{
+  "worker_id": "D",
+  "status": "completed",
+  "chosen_tool": "claude",
+  "attempts": [
+    {
+      "tool": "claude",
+      "returncode": 0,
+      "timeout": false,
+      "duration_s": 60.766,
+      "stdout_chars": 28329,
+      "stderr_tail": "[claude-code:unrecognized_model] {\"model\":\"muse-wonder-1.0[1m]\",\"query_source\":\"sdk\"}\nWe're changing auto mode to no longer charge for classifier requests in Claude Code. However, this session isn't eligible because your requests go through api.meta.ai, which isn't compatible with this update. Auto mode works for now, and its classifier requests are billed as before. An upcoming release removes this fallback. In sessions like this one, each checked action will then be asked about or denied. To fix it and access the new version of auto mode, ask your gateway to implement: https://code.claude.com/docs/en/auto-mode-classifier-billing\n"
+    }
+  ],
+  "report": "/home/nabil/agent/workspaces/projects/aerolab/worker_runs/D/report.md"
+}

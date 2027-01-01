@@ -53,7 +53,7 @@ def convename(prompt):
 def tokenvalid():
     payload = '{"model": "prime-intellect/intellect-4:free","messages": [{"role": "user", "content": "Hello!"}]}'
     result = subprocess.run(
-        ["curl", "-s", "https://ai.hackclub.com/proxy/v1/chat/completions",
+        ["curl", "-s", urllllll,
         "-H", f"Authorization: Bearer {key}",
         "-H", "Content-Type: application/json",
         "-d", payload],
@@ -161,7 +161,151 @@ def sendimahes(image):
 
     return rtrt
 
-def yolo(ussr):
+def yolo1(ussr):
+    workspace = (Path(__file__).parent / ussrpath).resolve()
+    workspace.mkdir(parents=True, exist_ok=True)
+
+    for _step in range(5):
+            slog = json.load(open("json/yolologs.json"))
+            logssssss = json.load(open("json/yolo.json"))
+            stout = slog["stdout"]
+            ster = slog["stderr"]
+            rtrn = slog["rtrncode"]
+            stdin = slog["stdin"]
+
+
+            prmpt = f"install the library from the {ussr} list,response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+
+            response = client.chat.send(
+                 model = prfmodel,
+                 messages=[{"role": "user", "content": prmpt}],
+                 max_tokens= tokebnsss
+            )
+
+            ldser = response.choices[0].message.content
+            dts = json.loads(ldser)
+            rspnse = dts["response"]
+            hlogs = dts["logs"]
+            trmnl = dts["terminal"]
+            lgs =  dts["logses"]
+            crnt = dts["current"]
+            ctbi = dts["codetobeinputted"]
+            cdnm = dts["codename"]
+            tyon = dts["terminalyorno"]
+            tokenin = response.usage.prompt_tokens
+            tokencomp = response.usage.completion_tokens
+            tokentt = response.usage.total_tokens
+        
+            pass
+
+            if tyon > 2:
+                if isinstance(trmnl, str):
+                      trmnl = [trmnl]
+                if isinstance(trmnl, list):
+                    trmnl = "&&".join(trmnl)
+                    result = subprocess.run(trmnl ,shell=True, cwd=workspace, capture_output=True, text=True)
+
+                    daa = json.load(open("json/yolologs.json"))
+                    daa["stdout"].append(result.stdout)
+                    daa["stderr"].append(result.stderr)
+                    daa["returncode"].append(result.returncode)
+                    daa["rtrncode"].append(result.returncode)
+
+                    with open("json/yolologs.json", "w", encoding="utf-8") as fes:
+                         json.dump(daa, fes, indent=4, ensure_ascii=False)
+
+            for ame, cod, in zip(cdnm, ctbi, strict=True):
+                    pathes = (workspace / ame).resolve()
+                    if not pathes.is_relative_to(workspace):
+                        raise ValueError("Invalid file path")
+            
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
+            
+            
+            
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                        fff.write(cod.strip())
+                    
+            with open("json/logses.json", "w", encoding="utf-8") as logses:
+                                json.dump(ldser, logses, indent=4)
+            if crnt == 5:
+                break
+
+    return rspnse, tokenin, tokencomp,tokentt
+
+def yolo3(ussr):
+    workspace = (Path(__file__).parent / ussrpath).resolve()
+    workspace.mkdir(parents=True, exist_ok=True)
+
+    for _step in range(5):
+            slog = json.load(open("json/yolologs.json"))
+            logssssss = json.load(open("json/yolo.json"))
+            stout = slog["stdout"]
+            ster = slog["stderr"]
+            rtrn = slog["rtrncode"]
+            stdin = slog["stdin"]
+
+
+            prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+
+            response = client.chat.send(
+                 model = prfmodel,
+                 messages=[{"role": "user", "content": prmpt}],
+                 max_tokens= tokebnsss
+            )
+
+            ldser = response.choices[0].message.content
+            dts = json.loads(ldser)
+            rspnse = dts["response"]
+            hlogs = dts["logs"]
+            trmnl = dts["terminal"]
+            lgs =  dts["logses"]
+            crnt = dts["current"]
+            ctbi = dts["codetobeinputted"]
+            cdnm = dts["codename"]
+            tyon = dts["terminalyorno"]
+            tokenin = response.usage.prompt_tokens
+            tokencomp = response.usage.completion_tokens
+            tokentt = response.usage.total_tokens
+        
+            pass
+
+            if tyon > 2:
+                if isinstance(trmnl, str):
+                      trmnl = [trmnl]
+                if isinstance(trmnl, list):
+                    trmnl = "&&".join(trmnl)
+                    result = subprocess.run(trmnl ,shell=True, cwd=workspace, capture_output=True, text=True)
+
+                    daa = json.load(open("json/yolologs.json"))
+                    daa["stdout"].append(result.stdout)
+                    daa["stderr"].append(result.stderr)
+                    daa["returncode"].append(result.returncode)
+                    daa["rtrncode"].append(result.returncode)
+
+                    with open("json/yolologs.json", "w", encoding="utf-8") as fes:
+                         json.dump(daa, fes, indent=4, ensure_ascii=False)
+
+            for ame, cod, in zip(cdnm, ctbi, strict=True):
+                    pathes = (workspace / ame).resolve()
+                    if not pathes.is_relative_to(workspace):
+                        raise ValueError("Invalid file path")
+            
+                    pathes.parent.mkdir(parents=True, exist_ok=True)
+            
+            
+            
+                    with open(pathes, "w", encoding="utf-8") as fff:
+                        fff.write(cod.strip())
+                    
+            with open("json/logses.json", "w", encoding="utf-8") as logses:
+                                json.dump(ldser, logses, indent=4)
+            if crnt == 5:
+                break
+
+    return rspnse, tokenin, tokencomp,tokentt
+
+def yolo2(ussr):
     workspace = (Path(__file__).parent / ussrpath).resolve()
     workspace.mkdir(parents=True, exist_ok=True)
 
@@ -327,7 +471,7 @@ def search_web(query):
     return response.json()
 
 
-def ask_with_search(question):
+def ask_with_search(questionss):
     # 1. Search the web
     search_results = search_web(question)
 
@@ -354,11 +498,11 @@ def ask_with_search(question):
         messages=[
             {
                 "role": "system",
-                "content": f"""You are a helpful assistant.Use the following web search results to answer questions accurately.Cite sources using Markdown links.Web search results:{context or 'No search results found.'}""",
+                "content": f"""You are a helpful assistant.Use the following web {questionss} results to answer questions accurately.Cite sources using Markdown links.Web search results:{context or 'No search results found.'}""",
             },
             {
                 "role": "user",
-                "content": question,
+                "content": questionss,
             },
         ],
     )
@@ -597,13 +741,13 @@ def trueagent(prompt, images, dbname, dkname = None):
 
     if trmnll is not None:
     
-        rspnse3, tokenin3, tokencomp3,tokentt3, hlogs3, trmnl3, lgs3, crnt3, ctbi3, cdnm3 = trmnll(yl3, trmnll, client, mdl3, tokebnsss, home, yolologsbake )
+        rspnse1, tokenin1, tokencomp1, tokentt1 = yolo1(trmnll)
     if jb1 is not None:
 
-        rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1  = agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake, plan, chema)
+        rspnse2, tokenin2, tokencomp2, tokentt2 = yolo2(jb1)
 
     if jb2 is not None:
-        rspnse2, tokenin2, tokencomp2,tokentt2, hlogs2, trmnl2, lgs2, crnt2, ctbi2, cdnm2 = agtnst(yl2, jb2, client, mdl2, tokebnsss, home, yolologsbake, plan, chema)
+        rspnse3, tokenin3, tokencomp3, tokentt3 = yolo3(jb2)
 
     if search is not None:
         answer = ask_with_search(search)
@@ -621,9 +765,9 @@ def trueagent(prompt, images, dbname, dkname = None):
     tokenanscomp = ronse.usage.completion_tokens
     tokenanstot = ronse.usage.total_tokens
 
-    tokenin = tokenin1 + tokenin2 + tokenn +tokenin3 + tokenansin
-    tokencomp = tokencomp1 + tokencomp2 + tokenomp + tokencomp3 + tokenanscomp
-    tokentt = tokent + tokentt1 + tokentt2 +tokentt3 + tokenanstot
+    tokenin = tokenin1 + tokenin2 + tokenin3 + tokenansin
+    tokencomp = tokencomp1 + tokencomp2 + tokencomp3 + tokenanscomp
+    tokentt = tokentt1 + tokentt2 + tokentt3 + tokenanstot
         
     rspns = ronse.choices[0].message.content
 

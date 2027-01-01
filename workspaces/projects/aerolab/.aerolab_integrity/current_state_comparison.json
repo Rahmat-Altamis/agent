@@ -1,0 +1,121 @@
+{
+  "recorded_at_utc": "2027-01-01T01:10:06.621654+00:00",
+  "baseline_preserved": true,
+  "mismatches": [
+    {
+      "path": "/home/nabil/agent/main.py",
+      "baseline_sha256": "32da6bc8d44b5448f550aaa9b3f41a339993b50b51dc610067fd67c05c9d35a3",
+      "current_sha256": "942ea054f769e67816f5faad0b71facabc7e80ed2eea3a0a98c75e7381d5dc31",
+      "matches_baseline": false,
+      "mtime_ns": 1798726856086804179
+    },
+    {
+      "path": "/home/nabil/agent/try.py",
+      "baseline_sha256": "40876320c50c279d759f283956e3ca8c70c5279208db2aef0b30e2dcc454a54d",
+      "current_sha256": "e1db16686ffad788d83b85b5ca061eb830e9c288c5533eb2a3240a108f951700",
+      "matches_baseline": false,
+      "mtime_ns": 1798726711927548898
+    },
+    {
+      "path": "/home/nabil/agent/uses.py",
+      "baseline_sha256": "e2b8a959bf1d4144de249dec31e2b2c48f2baa367e1f3910648c07058506bea9",
+      "current_sha256": "bc3426233973f7144c976b7b4e1765d9c705d7dcc393f116da25bc8004094c9e",
+      "matches_baseline": false,
+      "mtime_ns": 1798728949736037249
+    }
+  ],
+  "entries": [
+    {
+      "path": "/home/nabil/agent/dc.py",
+      "baseline_sha256": "9103df5c56cc230bdfea76aebea334eb2362a145515c432d458deadf67079d79",
+      "current_sha256": "9103df5c56cc230bdfea76aebea334eb2362a145515c432d458deadf67079d79",
+      "matches_baseline": true,
+      "mtime_ns": 1798640583837379297
+    },
+    {
+      "path": "/home/nabil/agent/jsonmodif.py",
+      "baseline_sha256": "764bfdd495e1e49ba5a59e5bbc2434a4b61cb462d9f360ee48c2812976e7e816",
+      "current_sha256": "764bfdd495e1e49ba5a59e5bbc2434a4b61cb462d9f360ee48c2812976e7e816",
+      "matches_baseline": true,
+      "mtime_ns": 1798354255543309983
+    },
+    {
+      "path": "/home/nabil/agent/main.py",
+      "baseline_sha256": "32da6bc8d44b5448f550aaa9b3f41a339993b50b51dc610067fd67c05c9d35a3",
+      "current_sha256": "942ea054f769e67816f5faad0b71facabc7e80ed2eea3a0a98c75e7381d5dc31",
+      "matches_baseline": false,
+      "mtime_ns": 1798726856086804179
+    },
+    {
+      "path": "/home/nabil/agent/mains.py",
+      "baseline_sha256": "e69e8d0f01b5166a1daea9d31ed01b2c2826670a350804af30b8b721be1c3865",
+      "current_sha256": "e69e8d0f01b5166a1daea9d31ed01b2c2826670a350804af30b8b721be1c3865",
+      "matches_baseline": true,
+      "mtime_ns": 1798616400222363250
+    },
+    {
+      "path": "/home/nabil/agent/parser.py",
+      "baseline_sha256": "9783b8b9976d3fff80628574c89d56f495cddd70c2e58cbfc40966446e4dac4e",
+      "current_sha256": "9783b8b9976d3fff80628574c89d56f495cddd70c2e58cbfc40966446e4dac4e",
+      "matches_baseline": true,
+      "mtime_ns": 1798268811385925303
+    },
+    {
+      "path": "/home/nabil/agent/sqlite.py",
+      "baseline_sha256": "56eb5f82586368d300e7a339e8d891056c1482e0608af9b380f4edc5da84e330",
+      "current_sha256": "56eb5f82586368d300e7a339e8d891056c1482e0608af9b380f4edc5da84e330",
+      "matches_baseline": true,
+      "mtime_ns": 1798463118529034186
+    },
+    {
+      "path": "/home/nabil/agent/try.py",
+      "baseline_sha256": "40876320c50c279d759f283956e3ca8c70c5279208db2aef0b30e2dcc454a54d",
+      "current_sha256": "e1db16686ffad788d83b85b5ca061eb830e9c288c5533eb2a3240a108f951700",
+      "matches_baseline": false,
+      "mtime_ns": 1798726711927548898
+    },
+    {
+      "path": "/home/nabil/agent/tui.py",
+      "baseline_sha256": "863d99e07b9999d349314f69a3f995ac63ca5b381f094edeb51b1a4370dec40b",
+      "current_sha256": "863d99e07b9999d349314f69a3f995ac63ca5b381f094edeb51b1a4370dec40b",
+      "matches_baseline": true,
+      "mtime_ns": 1798696637686077002
+    },
+    {
+      "path": "/home/nabil/agent/used/apis.py",
+      "baseline_sha256": "9b138d83b1e93e68668c94331c4281bd6c2546c52e61260bee81dfd074c456cb",
+      "current_sha256": "9b138d83b1e93e68668c94331c4281bd6c2546c52e61260bee81dfd074c456cb",
+      "matches_baseline": true,
+      "mtime_ns": 1798467806761646429
+    },
+    {
+      "path": "/home/nabil/agent/used/app.py",
+      "baseline_sha256": "c0b4a990b00105234a24791b1d8daa05f05329d8be641dc7278293047f31c168",
+      "current_sha256": "c0b4a990b00105234a24791b1d8daa05f05329d8be641dc7278293047f31c168",
+      "matches_baseline": true,
+      "mtime_ns": 1798437207208965740
+    },
+    {
+      "path": "/home/nabil/agent/used/generated_script.py",
+      "baseline_sha256": "4b97afbd1f6f4c3c889a652ede8606b74f0ba1c7c9e9ce315651f66b74d62061",
+      "current_sha256": "4b97afbd1f6f4c3c889a652ede8606b74f0ba1c7c9e9ce315651f66b74d62061",
+      "matches_baseline": true,
+      "mtime_ns": 1798268837038647726
+    },
+    {
+      "path": "/home/nabil/agent/uses.py",
+      "baseline_sha256": "e2b8a959bf1d4144de249dec31e2b2c48f2baa367e1f3910648c07058506bea9",
+      "current_sha256": "bc3426233973f7144c976b7b4e1765d9c705d7dcc393f116da25bc8004094c9e",
+      "matches_baseline": false,
+      "mtime_ns": 1798728949736037249
+    },
+    {
+      "path": "/home/nabil/agent/writer.py",
+      "baseline_sha256": "2b9f6e78a90554a91b64217259523481a0166de2a8e7966c9f4e89760cff527b",
+      "current_sha256": "2b9f6e78a90554a91b64217259523481a0166de2a8e7966c9f4e89760cff527b",
+      "matches_baseline": true,
+      "mtime_ns": 1798269789030147594
+    }
+  ],
+  "note": "Read-only comparison. No agent files were restored or modified by this check."
+}

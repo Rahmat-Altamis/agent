@@ -1,8 +1,8 @@
 {
     "hcai": "***REMOVED***",
-    "prefermodel":"moonshotai/kimi-k3.2-flash",
-    "prfmodel":"moonshotai/kimi-k3.2-flash",
+    "prefermodel":"ollama/huihui_ai/qwen3-abliterated:4b",
+    "prfmodel":"ollama/huihui_ai/qwen3-abliterated:4b",
     "pathes":"/home/nabil/agent/workspaces",
-    "url":"https://ai.hackclub.com/proxy/v1/",
-    "tokens": 5000
+    "url":"http://localhost:20128/v1/completions",
+    "tokens": 100000
 }

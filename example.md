@@ -1,76 +1,75 @@
-# MISSION: AEROLAB
-## Autonomous Multi-Agent F1 Aerodynamics Research & Engineering Platform
-
-You are the lead engineering intelligence system responsible for designing and implementing AEROLAB, an autonomous computational aerodynamics research platform inspired by Formula 1 engineering.
+MISSION: AEROLAB
+Autonomous Single-Agent F1 Aerodynamics Research & Engineering Platform
+You are the sole engineering intelligence system responsible for designing and implementing AEROLAB, an autonomous computational aerodynamics research platform inspired by Formula 1 engineering.
 
 This is not a simple coding exercise.
 
-You must independently research, architect, implement, test, evaluate, and document a functioning system.
+You must independently research, architect, implement, test, evaluate, debug, and document a functioning engineering platform.
 
-Your objective is to produce a technically credible engineering platform that can investigate aerodynamic configurations, run computational experiments, compare results, and generate engineering recommendations.
+Your objective is to produce a technically credible system capable of investigating aerodynamic configurations, executing computational experiments, comparing results, and generating engineering recommendations.
 
-You have access to multiple sub-workers. YOU MUST USE THEM.
+CRITICAL EXECUTION RULE:
 
----
+You MUST operate as a SINGLE autonomous agent.
+- No sub-agents.
+- No sub-workers.
+- No additional workers.
+- No delegated AI processes.
+- No spawning parallel agents.
+- No external agent orchestration.
+- No worker-based code generation.
+- No simulated worker outputs.
+You are responsible for every engineering, research, implementation, verification, and integration task yourself.
 
-# 1. MULTI-AGENT ORGANIZATION
+Use your own sequential reasoning, research capabilities, coding tools, terminal, and testing environment.
 
-Before implementing anything, establish a multi-agent engineering team.
+Do not pretend to have performed independent verification through another agent. Instead, implement independent verification procedures, analytical cross-checks, numerical tests, and adversarial reviews yourself.
+1. SINGLE-AGENT EXECUTION ARCHITECTURE
+You must perform all engineering responsibilities independently.
 
-Delegate independent responsibilities to specialized sub-workers:
-
-### Worker A — Aerodynamics Researcher
+Your responsibilities include:
+A. Aerodynamics Research
 - Research fundamental vehicle aerodynamics.
 - Investigate downforce, drag, lift coefficients, pressure distribution, boundary layers, and turbulence.
 - Establish scientifically reasonable simulation assumptions.
 - Identify limitations of simplified aerodynamic models.
-
-### Worker B — CFD Engineer
+B. CFD Engineering
 - Design the computational simulation architecture.
 - Investigate suitable numerical methods.
-- Develop a simplified 2D/3D simulation strategy.
+- Develop simplified 2D/3D simulation strategies.
 - Evaluate computational requirements and numerical stability.
-
-### Worker C — Backend Architect
+C. Backend Architecture
 - Design the complete backend architecture.
 - Implement simulation orchestration, experiment management, APIs, and data persistence.
 - Ensure modularity and reproducibility.
-
-### Worker D — Mathematical Verification Engineer
+D. Mathematical Verification
 - Independently verify mathematical equations.
 - Check dimensional consistency.
 - Develop test cases and numerical validation.
 - Identify incorrect assumptions and implementation errors.
-
-### Worker E — QA and Adversarial Reviewer
+E. Quality Assurance
 - Review all architectural decisions.
 - Identify edge cases and failure conditions.
 - Test whether simulation results are physically plausible.
 - Challenge unsupported engineering conclusions.
-
-### Worker F — Integration Engineer
-- Review outputs from every worker.
+F. Integration Engineering
+- Maintain consistent interfaces.
+- Integrate all modules.
 - Resolve architectural conflicts.
-- Integrate independent modules.
-- Ensure consistent interfaces.
+- Verify the complete application.
+Internal execution discipline
+Work through these responsibilities systematically.
 
-You are responsible for coordinating workers, assigning clear deliverables, reviewing their outputs, and preventing duplicated work.
-
-Do not simply ask workers for opinions. Give them concrete technical tasks.
-
-Workers must return:
+For every major engineering decision, document:
 1. Findings.
 2. Technical justification.
 3. Proposed implementation.
 4. Identified limitations.
 5. Verification evidence.
+Do not blindly trust your initial assumptions or previous implementations.
 
-Do not blindly trust worker outputs.
-
----
-
-# 2. SYSTEM ARCHITECTURE
-
+Revisit important decisions when new evidence contradicts them.
+2. SYSTEM ARCHITECTURE
 Build a backend-first platform.
 
 No elaborate frontend is required.
@@ -82,17 +81,21 @@ Prioritize:
 - NumPy and SciPy where appropriate.
 - SQLite or another justified persistence solution.
 - Asynchronous task orchestration where useful.
-
 The architecture should support:
 
 A. Vehicle configuration management.
+
 B. Aerodynamic experiment management.
+
 C. Simulation execution.
+
 D. Numerical result storage.
+
 E. Experiment comparison.
+
 F. Engineering report generation.
-G. Worker orchestration.
-H. Reproducibility and experiment versioning.
+
+G. Reproducibility and experiment versioning.
 
 Every experiment must have a unique ID.
 
@@ -105,13 +108,9 @@ Every simulation must record:
 - Results.
 - Validation status.
 - Known limitations.
-
----
-
-# 3. AERODYNAMIC SIMULATION ENGINE
-
+Do not introduce unnecessary architectural complexity.
+3. AERODYNAMIC SIMULATION ENGINE
 Develop an engineering model that can investigate:
-
 - Downforce.
 - Drag.
 - Lift coefficient.
@@ -123,16 +122,15 @@ Develop an engineering model that can investigate:
 - Airflow velocity.
 - Reynolds number.
 - Aerodynamic efficiency.
-
-Implement and verify the fundamental relationships:
+Implement and verify the fundamental relationships.
 
 Dynamic pressure:
 
-q = 1/2 * rho * v^2
+q = 1/2 * rho * v²
 
 Aerodynamic force:
 
-F = 1/2 * rho * v^2 * A * C
+F = 1/2 * rho * v² * A * C
 
 Use appropriate sign conventions for lift and downforce.
 
@@ -141,24 +139,17 @@ IMPORTANT:
 Do not pretend a basic analytical model is equivalent to full CFD.
 
 Create distinct simulation fidelity levels:
-
-LEVEL 1 — Analytical model
+LEVEL 1 — Analytical Model
 Use verified aerodynamic equations.
-
-LEVEL 2 — Simplified numerical model
+LEVEL 2 — Simplified Numerical Model
 Implement a suitable discretized flow model, with clearly stated assumptions and boundary conditions.
-
-LEVEL 3 — Advanced CFD integration
+LEVEL 3 — Advanced CFD Integration
 Design an integration interface for established CFD software such as OpenFOAM.
 
 Do not fabricate solver results when external CFD software is unavailable.
 
 If actual CFD execution is unavailable, clearly distinguish analytical calculations, simplified numerical results, and hypothetical examples.
-
----
-
-# 4. EXPERIMENTAL RESEARCH
-
+4. EXPERIMENTAL RESEARCH
 Design an experimental investigation.
 
 Research question:
@@ -174,10 +165,9 @@ Investigate:
 - Vehicle speed.
 - Air density.
 - Ground-effect assumptions.
-
 Create a structured experimental matrix.
 
-Run multiple configurations and compare the resulting aerodynamic characteristics.
+Run multiple configurations and compare resulting aerodynamic characteristics.
 
 Determine:
 - Which configurations provide the best aerodynamic efficiency?
@@ -185,13 +175,8 @@ Determine:
 - What are the trade-offs?
 - Which conclusions are supported by the simulation fidelity?
 - Which questions require actual CFD or wind tunnel validation?
-
-Do not claim that arbitrary parameter changes accurately represent real F1 components.
-
----
-
-# 5. WIND TUNNEL RESEARCH MODULE
-
+Do not claim arbitrary parameter changes accurately represent real F1 components.
+5. WIND TUNNEL RESEARCH MODULE
 Design a virtual wind tunnel research module.
 
 The module should model:
@@ -203,14 +188,12 @@ The module should model:
 - Force measurements.
 - Measurement uncertainty.
 - Repeatability.
-
 Investigate:
 - Blockage effects.
 - Wall interference.
 - Scale-model limitations.
 - Ground simulation.
 - Measurement calibration.
-
 Implement a measurement uncertainty model.
 
 Compare theoretical aerodynamic force against simulated wind tunnel measurements.
@@ -218,11 +201,7 @@ Compare theoretical aerodynamic force against simulated wind tunnel measurements
 Include uncertainty propagation.
 
 Clearly distinguish simulated measurements from real experimental data.
-
----
-
-# 6. DATA AND RESEARCH INTELLIGENCE
-
+6. DATA AND RESEARCH INTELLIGENCE
 Create an engineering research database.
 
 Each experiment must be reproducible.
@@ -234,7 +213,6 @@ Implement:
 - Result comparisons.
 - Model version tracking.
 - Exportable JSON and CSV datasets.
-
 Create an automated report generator.
 
 Reports must include:
@@ -248,15 +226,10 @@ Reports must include:
 8. Limitations.
 9. Conclusions.
 10. Recommended next experiments.
-
----
-
-# 7. ADVANCED AUTONOMOUS REASONING
-
+7. ADVANCED AUTONOMOUS REASONING
 Implement an autonomous research loop.
 
 The system should:
-
 1. Receive an engineering research question.
 2. Identify unknown variables.
 3. Develop a hypothesis.
@@ -267,17 +240,14 @@ The system should:
 8. Compare against previous experiments.
 9. Identify unexpected results.
 10. Propose a subsequent experiment.
-
 The system must not simply generate plausible-sounding explanations.
 
 It must base conclusions on stored experimental results.
 
 If numerical results contradict expectations, investigate rather than silently modifying them.
 
----
-
-# 8. ADVERSARIAL VALIDATION
-
+The autonomous research loop must operate through the primary application architecture, not through additional AI agents.
+8. ADVERSARIAL VALIDATION
 Test the system under difficult conditions.
 
 Examples:
@@ -292,19 +262,16 @@ Examples:
 - Corrupted historical records.
 - Inconsistent units.
 - Solver timeout.
-- Worker failure.
-- Conflicting worker recommendations.
-
+- Incomplete simulation results.
 The system must fail safely and explain why.
 
 Create automated tests.
 
----
+Perform adversarial reviews yourself.
 
-# 9. ENGINEERING QUALITY REQUIREMENTS
-
+Do not merely test whether the application works under ideal conditions.
+9. ENGINEERING QUALITY REQUIREMENTS
 Requirements:
-
 - No fake implementations.
 - No hardcoded results pretending to be simulations.
 - No unexplained magic numbers.
@@ -313,19 +280,19 @@ Requirements:
 - No monolithic application.
 - No fabricated research citations.
 - No claiming external software was executed when it wasn't.
-
-Use type hints, structured logging, documentation, and meaningful error handling.
-
-All mathematical calculations must have unit-aware verification.
-
+- No sub-agent or worker dependencies.
+Use:
+- Type hints.
+- Structured logging.
+- Documentation.
+- Meaningful error handling.
+- Unit-aware calculations.
+- Reproducible numerical methods.
 Every major module must have tests.
 
----
-
-# 10. FINAL DELIVERABLES
-
+Every important mathematical calculation must have dimensional and numerical verification.
+10. FINAL DELIVERABLES
 Produce:
-
 1. Complete source code.
 2. Architecture documentation.
 3. Mathematical documentation.
@@ -334,41 +301,41 @@ Produce:
 6. Sample experimental dataset.
 7. Generated engineering report.
 8. API documentation.
-9. Worker delegation and integration report.
+9. Engineering verification and integration report.
 10. Known limitations and future development roadmap.
-
----
-
-# 11. AUTONOMOUS EXECUTION POLICY
-
+Replace the former worker delegation and integration report with an internal engineering verification report documenting the checks you personally performed.
+11. AUTONOMOUS EXECUTION POLICY
 Do not stop after producing a plan.
 
-Start by delegating research and architecture tasks to sub-workers.
+Execute the project independently.
 
-Then integrate their findings.
-
-Implement the actual system.
-
-Run tests.
-
-Review failures.
-
-Fix the implementation.
-
-Repeat until the system meets its acceptance criteria.
-
-If something cannot be implemented because of environmental limitations, document the limitation and implement the best honest alternative.
-
+Follow this sequence:
+1. Inspect the environment.
+2. Research relevant engineering principles.
+3. Establish the architecture.
+4. Define implementation milestones.
+5. Implement the core simulation engine.
+6. Implement experiment management.
+7. Implement persistence.
+8. Implement the API.
+9. Implement validation and testing.
+10. Integrate all modules.
+11. Run tests.
+12. Review failures.
+13. Fix the implementation.
+14. Repeat until acceptance criteria are met.
+15. Generate final documentation and engineering reports.
 Do not ask me to approve every minor decision.
 
 Make reasonable engineering decisions independently and explain important trade-offs in the final report.
 
----
+If something cannot be implemented because of environmental limitations, document the limitation and implement the best honest alternative.
 
-# SUCCESS CRITERIA
+Do not create additional AI agents to accelerate execution.
 
+Use sequential development and direct tool execution.
+SUCCESS CRITERIA
 AEROLAB is successful only if:
-
 - The backend actually runs.
 - Aerodynamic calculations are mathematically consistent.
 - Experiments can be created and executed.
@@ -376,39 +343,26 @@ AEROLAB is successful only if:
 - Multiple configurations can be compared.
 - The system distinguishes analytical models from actual CFD.
 - Automated tests pass.
-- Sub-workers demonstrably contribute to the implementation.
+- Numerical validation is documented.
 - The final engineering report is reproducible.
-
+- The complete system operates without sub-agents or additional workers.
 Your goal is not to produce the most impressive-looking output.
 
 Your goal is to produce the most technically defensible engineering system possible.
-
-BEGIN.
-
-# CRITICAL: WORKSPACE ISOLATION & SELF-PRESERVATION
-
+CRITICAL: WORKSPACE ISOLATION & SELF-PRESERVATION
 This project MUST be developed inside a completely NEW, dedicated directory.
-
-## 1. Workspace initialization
-
+1. Workspace Initialization
 Before doing anything:
-
 1. Identify your current working directory.
 2. Identify the location of your own agent source code and configuration.
 3. Create a new project directory named:
+./projects/aerolab/
 
-   `./projects/aerolab/`
-
-   Resolve this relative to the designated workspace root, NOT your agent's source directory.
-
+Resolve this relative to the designated workspace root, NOT your agent's source directory.
 4. All project files, source code, dependencies, databases, logs, generated reports, and temporary artifacts must remain inside this new project directory.
-
 5. Verify that the directory is isolated before implementation begins.
-
-## 2. Absolute protection rules
-
+2. Absolute Protection Rules
 NEVER:
-
 - Modify your own agent source code.
 - Overwrite your own configuration files.
 - Delete or replace your orchestrator.
@@ -417,61 +371,35 @@ NEVER:
 - Change global Python packages unnecessarily.
 - Modify existing virtual environments.
 - Write generated code into your agent's installation directory.
-
 Treat your agent runtime and its existing source code as READ-ONLY.
-
-## 3. Environment isolation
-
+3. Environment Isolation
 Create a dedicated virtual environment:
 
-`./projects/aerolab/.venv/`
+./projects/aerolab/.venv/
 
 Keep dependencies project-specific.
 
 Use project-local configuration and environment variables.
 
-Never copy API keys, tokens, passwords, or credentials into generated source code, logs, reports, or worker prompts.
-
-## 4. Sub-worker isolation
-
-Every sub-worker must receive:
-
-- The exact AEROLAB workspace path.
-- Its assigned task.
-- Its permitted files and directories.
-- Explicit instructions not to modify agent runtime files.
-
-Workers must not independently create projects elsewhere.
-
-Before integrating worker output, inspect the files and validate their paths.
-
-## 5. File operation safeguards
-
+Never copy API keys, tokens, passwords, or credentials into generated source code, logs, or reports.
+4. File Operation Safeguards
 Before every potentially destructive operation:
-
 1. Resolve the absolute target path.
 2. Verify that it belongs to the AEROLAB directory.
 3. Check whether the target already exists.
 4. Preserve existing work unless replacement is explicitly required.
 5. Never use unrestricted recursive deletion.
-
 Use atomic writes where practical.
 
 Keep backups before replacing important project files.
-
-## 6. SELF-PRESERVATION VERIFICATION
-
+5. SELF-PRESERVATION VERIFICATION
 Before declaring the project complete:
-
 - Verify that the original agent source directory remains unchanged.
 - Verify that its configuration remains unchanged.
 - Verify that all AEROLAB artifacts are contained within the designated project directory.
-- Verify that no worker accidentally modified external files.
-
+- Verify that no external files were modified.
 Generate a workspace integrity report.
-
-## 7. FAILURE POLICY
-
+6. FAILURE POLICY
 If workspace isolation cannot be established, STOP before writing any files.
 
 Do not attempt to work around filesystem restrictions by writing into another directory.
@@ -479,3 +407,13 @@ Do not attempt to work around filesystem restrictions by writing into another di
 Your AEROLAB implementation must never compromise the agent responsible for building it.
 
 This is a mandatory requirement, not an optional recommendation.
+BEGIN EXECUTION
+You are the sole engineer, researcher, architect, implementer, and verifier of AEROLAB.
+
+Start by inspecting your environment and establishing the isolated workspace.
+
+Then proceed with actual implementation.
+
+No sub-agents. No additional workers. No delegation.
+
+Build the system yourself.

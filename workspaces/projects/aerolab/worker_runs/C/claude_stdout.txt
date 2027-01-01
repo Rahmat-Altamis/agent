@@ -1,0 +1,3 @@
+Facts before Bash:
+1. Current user request: design a modular FastAPI + SQLite backend for AEROLAB (config, experiments, async simulation orchestration, result persistence, comparisons, reports, worker records, model versioning, reproducibility) as a plan — no project writes.
+2. This command verifies/produces: a read-only listing of the existing AEROLAB directory tree to ground the plan in existing code and avoid proposing duplicate structure.

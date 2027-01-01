@@ -1,0 +1,4 @@
+{
+  "changed_during_launch": [],
+  "note": "A change can be made by the external runtime itself; workers were instructed read-only and run from project-local directories."
+}

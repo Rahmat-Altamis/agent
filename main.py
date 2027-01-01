@@ -1,6 +1,5 @@
 import subprocess
 import json
-from openrouter import OpenRouter
 import json
 import sqlite3
 from pydantic import BaseModel
@@ -12,6 +11,7 @@ import requests
 import requests
 import base64
 from openai import OpenAI
+from openrouter import openrouter
 
 
 servicekey = json.load(open("json/key.json"))
@@ -24,27 +24,16 @@ key = servicekey["hcai"]
 prfmodel = servicekey["prefermodel"]
 tokebnsss = servicekey["tokens"]
 urllllll = servicekey["url"]
+provivvvv = servicekey["provider"]
+from provider import provider
 
+modelllm = provider()
 
-client = OpenRouter(
-    api_key=key,
-    server_url=urllllll,
-)
-
-worker2 = OpenRouter(
-    api_key=key,
-    server_url=urllllll,
-)
-
-worker1 = OpenRouter(
-    api_key=key,
-    server_url=urllllll,
-)
 
 def convename(prompt):
     prompt = f"make a 3 word conversation name from {prompt} return in a string"
 
-    responseais = client.chat.send(
+    responseais = modelllm.chat.send(
           model= "prime-intellect/intellect-4:free",
           messages=[{"role": "user", "content": prompt}]
     )
@@ -76,7 +65,7 @@ def responseais(ussrtext):
     
 
     prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees.stdout}"
-    response = client.chat.send(
+    response = modelllm.chat.send(
         model= prfmodel,
         messages=[{"role": "user", "content": prompt}],
         max_tokens= tokebnsss
@@ -133,7 +122,7 @@ def sendimahes(image):
     image_data = encode_image(f"{image}")
     skey = json.load(open("json/model.json"))
     ggg = skey.get("image") or skey.get("pdfmodel") or prfmodel
-    response = requests.post(
+    response = modelllm.post(
     urllllll,
     headers={
         "Authorization": f"Bearer {key}",
@@ -176,7 +165,7 @@ def yolo1(ussr):
 
             prmpt = f"install the library from the {ussr} list,response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-            response = client.chat.send(
+            response = modelllm.chat.send(
                  model = prfmodel,
                  messages=[{"role": "user", "content": prmpt}],
                  max_tokens= tokebnsss
@@ -248,7 +237,7 @@ def yolo3(ussr):
 
             prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-            response = client.chat.send(
+            response = modelllm.chat.send(
                  model = prfmodel,
                  messages=[{"role": "user", "content": prmpt}],
                  max_tokens= tokebnsss
@@ -320,7 +309,7 @@ def yolo2(ussr):
 
             prmpt = f"{ussr} response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
 
-            response = client.chat.send(
+            response = modelllm.chat.send(
                  model = prfmodel,
                  messages=[{"role": "user", "content": prmpt}],
                  max_tokens= tokebnsss
@@ -453,7 +442,7 @@ hackclub = None
 
 
 def search_web(query):
-    response = requests.get(
+    response = modelllm.get(
         "https://search.hackclub.com/res/v1/web/search",
         params={
             "q": query,
@@ -473,7 +462,7 @@ def search_web(query):
 
 def ask_with_search(questionss):
     # 1. Search the web
-    search_results = search_web(question)
+    search_results = search_web(questionss)
 
     # 2. Format search results
     results = search_results.get("web", {}).get("results", [])
@@ -664,7 +653,7 @@ def trueagent(prompt, images, dbname, dkname = None):
         rtrt= sendimahes(images)
 
     prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
-    response = client.chat.send(
+    response = modelllm.chat.send(
             model= prfmodel,
             messages=[{"role": "user", "content": prmpt}],
             max_tokens= tokebnsss
@@ -754,7 +743,7 @@ def trueagent(prompt, images, dbname, dkname = None):
     
     prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null"
 
-    ronse = client.chat.send(
+    ronse = modelllm.chat.send(
             model= prfmodel,
             messages=[{"role": "user", "content": prmpt2}],
             max_tokens= tokebnsss
@@ -781,7 +770,7 @@ def cntxmnger(dbname):
     ffgf = sessopmcontextmanager(dbname)
     prmpt = f"Make a detailed story of what this people wanna do {ffgf} return in a string"
 
-    response = client.chat.send(
+    response = modelllm.chat.send(
             model= prfmodel,
             messages=[{"role": "user", "content": prmpt}],
             max_tokens= tokebnsss
@@ -798,7 +787,7 @@ def encode_pdf(path):
         return f"data:application/pdf;base64,{base64.b64encode(f.read()).decode()}"
 
 def pdf(path, prmptt, dkname):
-    response = requests.post(urllllll,
+    response = modelllm.post(urllllll,
     headers={
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json"

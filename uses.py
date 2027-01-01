@@ -7,7 +7,7 @@ import json
 import subprocess
 import requests
 from main import trueagent
-from main import yolo1
+from main import yolo2
 from main import responseais
 from main import cntxmnger
 from main import tokenvalid
@@ -151,9 +151,9 @@ def sesssions1(prompt, dbname, dbtk,):
 #    cevname = json.load(open("json/convename.json"))
 #    n = 1
 #    convoname = cevname(["names"][n])
-    rspnssssss = tokenvalid()
-    if rspnssssss == 0:
-        return("token in valid")
+#    rspnssssss = tokenvalid()
+#    if rspnssssss == 0:
+#        return("token in valid") 
 
     if dbname is None:
         global ns
@@ -184,7 +184,7 @@ def sesssions1(prompt, dbname, dbtk,):
         wrte.commit()
 
     sm("user", prompt)
-    rspnse, tokenin, tokencomp,tokentt = main.yolo(prompt)
+    rspnse, tokenin, tokencomp,tokentt = main.yolo2(prompt)
     sm("AI", rspnse)
 
     tksm(tokenin, tokencomp, tokentt)
@@ -350,7 +350,22 @@ def maxtokenusage(token=None):
 
     return f"token max set to {token}"
 
-    
+def cleanjson():
+    with open("json/yolologs.json", "r", encoding="utf-8") as file:
+        servicekey = json.load(file)
+
+    servicekey["stdin"] = ""
+    servicekey["rtrncode"] = ""
+    servicekey["returncode"] = ""
+    servicekey["stderr"] = ""
+    servicekey["stdout"] = ""
+
+    with open("json/yolologs.json", "w", encoding="utf-8") as file:
+        json.dump(servicekey, file, indent=4)
+
+    return "cleaned json logs"
+
+
 
 
 

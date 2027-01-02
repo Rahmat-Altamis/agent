@@ -1,7 +1,25 @@
 {
-    "stdout": "",
-    "stderr": "",
-    "returncode": "",
-    "rtrncode": "",
-    "stdin": ""
+    "stdout": [
+        "",
+        "Requirement already satisfied: psutil==7.2.2 in /home/nabil/agent/.venv/lib/python3.14/site-packages (7.2.2)\npsutil 7.2.2\n",
+        "Requirement already satisfied: psutil==7.2.2 in /home/nabil/agent/.venv/lib/python3.14/site-packages (7.2.2)\n7.2.2\n"
+    ],
+    "stderr": [
+        "",
+        "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n"
+    ],
+    "returncode": [
+        "",
+        0,
+        0
+    ],
+    "rtrncode": [
+        "",
+        0,
+        0
+    ],
+    "stdin": [
+        ""
+    ]
 }

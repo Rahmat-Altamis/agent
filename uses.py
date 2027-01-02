@@ -42,15 +42,6 @@ def dbtksessionsss(fth: str):
 
 
 
-ns = dbsession("1.db")
-sessionname= ns
-
-write = sqlite3.connect(f"{ns}")
-edit = write.cursor()
-
-edit.execute("""CREATE TABLE IF NOT EXISTS messages (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
 
 def dbtksession(fthtk: str) -> Path:
         parents= Path(fthtk).parent
@@ -62,110 +53,10 @@ def dbtksession(fthtk: str) -> Path:
             cmtk += 1
         return parents/ f"{cmtk}{sufftk}"
 
-tkns = dbtksessionsss("1a.db")
-sessionname= tkns
-
-wrte = sqlite3.connect(f"{tkns}")
-edt = wrte.cursor()
-
-edt.execute("""CREATE TABLE IF NOT EXISTS messages (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
-                        tokentt TEXT NOT NULL)""")
-
 
 
             
-def sesssions(prompt, images, dbname, dbtk,):
-    global write, wrte, ns,tkns
-#    cevname = json.load(open("json/convename.json"))
-#    n = 1
-#    convoname = cevname(["names"][n])
-    rspnssssss = tokenvalid()
-    if rspnssssss == 0:
-        return("token in valid")
-
-    if dbname is not None:
-        global ns
-        ns = dbname
-        write = sqlite3.connect(f"{ns}")
-        edit = write.cursor()
-
-        edit.execute("""messages (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
-
-        global tkns
-        tkns = dbtk
-        writeddd = sqlite3.connect(f"{ns}")
-        edddd = writeddd.cursor()
-
-        edt.execute("""messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
-                                tokentt TEXT NOT NULL)""")
-
-
-
-    elif dbname is None:
-        global nt
-        nt = dbsession("1.db")
-
-        write = sqlite3.connect(f"{nt}")
-        edit = write.cursor()
-
-        edit.execute("""CREATE TABLE IF NOT EXISTS messages (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
-        global tknsa
-        tknsa = dbtksessionsss("1a.db")
-
-        wrte = sqlite3.connect(f"{tknsa}")
-        edt = wrte.cursor()
-
-        edt.execute("""CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
-                        tokentt TEXT NOT NULL)""")
-
-    def tksm(tokenin, tokencomp, tokentt):
-        wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?, ?)",(tokenin, tokencomp, tokentt))
-        wrte.commit()
-    
-
-    def sm(sender, content):
-        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
-        write.commit()
-    sm("user", prompt)
-    rspnse, tokenin, tokencomp,tokentt = main.trueagent(prompt, images, dbname, dbtk)
-    sm("AI", rspnse)
-
-    tksm(tokenin, tokencomp, tokentt)
-
-    if dbname is None and dbtk is None:
-        return rspnse, nt, tknsa
-
-    else:
-        return rspnse 
-    
-
-
-def clear(dbname, dbtkname):
-    wr = sqlite3.connect(dbname)
-    wddeded = sqlite3.connect(dbtkname)
-    erede = wr.cursor()
-
-    erede.execute("DELETE FROM messages")
-    wr.commit()
-    erede.execute("VACUUM")
-    wr.close()
-
-    trtr = wddeded.cursor()
-    trtr.execute("DELETE FROM messages")
-    wddeded.commit()
-    trtr.execute("VACUUM")
-    wddeded.close()
-
-    rttrn="CLEANED!"
-    return rttrn
-
-def sesssions1(prompt, dbname, dbtk):
+def sesssions(prompt, images, dbname, dbtk):
     global write, wrte, ns, tkns
 
     rspnssssss = tokenvalid()
@@ -221,7 +112,94 @@ def sesssions1(prompt, dbname, dbtk):
 
     sm("user", prompt)
 
-    rspnse, tokenin, tokencomp, tokentt = yolo2(prompt)
+    rspnse, tokenin, tokencomp, tokentt = trueagent(prompt, images, dbname, dbtk)
+
+    sm("AI", rspnse)
+    tksm(tokenin, tokencomp, tokentt)
+
+    if dbname is None and dbtk is None:
+        return rspnse, nt, tknsa
+
+    return rspnse
+    
+
+
+def clear(dbname, dbtkname):
+    wr = sqlite3.connect(dbname)
+    wddeded = sqlite3.connect(dbtkname)
+    erede = wr.cursor()
+
+    erede.execute("DELETE FROM messages")
+    wr.commit()
+    erede.execute("VACUUM")
+    wr.close()
+
+    trtr = wddeded.cursor()
+    trtr.execute("DELETE FROM messages")
+    wddeded.commit()
+    trtr.execute("VACUUM")
+    wddeded.close()
+
+    rttrn="CLEANED!"
+    return rttrn
+
+def sesssions1(promptyyyy, dbname, dbtk):
+    global write, wrte, ns, tkns
+
+    rspnssssss = tokenvalid()
+    if rspnssssss == 0:
+        return "token in valid"
+
+    if dbname is not None:
+        ns = dbname
+        tkns = dbtk
+
+        write = sqlite3.connect(ns)
+        wrte = sqlite3.connect(tkns)
+
+    else:
+        nt = dbsession("1.db")
+        tknsa = dbtksessionsss("1a.db")
+
+        write = sqlite3.connect(nt)
+        wrte = sqlite3.connect(tknsa)
+
+        edit = write.cursor()
+        edit.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                sender TEXT NOT NULL,
+                content TEXT NOT NULL
+            )
+        """)
+
+        edt = wrte.cursor()
+        edt.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tokenin TEXT NOT NULL,
+                tokencomp TEXT NOT NULL,
+                tokentt TEXT NOT NULL
+            )
+        """)
+
+    def tksm(tokenin, tokencomp, tokentt):
+        wrte.execute("""
+            INSERT INTO messages (tokenin, tokencomp, tokentt)
+            VALUES (?, ?, ?)
+        """, (tokenin, tokencomp, tokentt))
+        wrte.commit()
+
+    def sm(sender, content):
+        write.execute("""
+            INSERT INTO messages (sender, content)
+            VALUES (?, ?)
+        """, (sender, content))
+        write.commit()
+
+    sm("user", promptyyyy)
+
+    rspnse, tokenin, tokencomp, tokentt = yolo2(promptyyyy)
 
     sm("AI", rspnse)
     tksm(tokenin, tokencomp, tokentt)
@@ -390,11 +368,11 @@ def cleanjson():
     with open("json/yolologs.json", "r", encoding="utf-8") as file:
         servicekey = json.load(file)
 
-    servicekey["stdin"] = ""
-    servicekey["rtrncode"] = ""
-    servicekey["returncode"] = ""
-    servicekey["stderr"] = ""
-    servicekey["stdout"] = ""
+    servicekey["stdin"] = [""]
+    servicekey["rtrncode"] = [""]
+    servicekey["returncode"] = [""]
+    servicekey["stderr"] = [""]
+    servicekey["stdout"] = [""]
 
     with open("json/yolologs.json", "w", encoding="utf-8") as file:
         json.dump(servicekey, file, indent=4)

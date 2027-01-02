@@ -1,0 +1,135 @@
+{
+  "disk_boot": {
+    "free": 893779968,
+    "path": "/boot",
+    "percent": 16.6,
+    "total": 1071624192,
+    "used": 177844224
+  },
+  "disk_boot_error": null,
+  "disk_root": {
+    "free": 8094535680,
+    "path": "/",
+    "percent": 96.6,
+    "total": 249845608448,
+    "used": 228985081856
+  },
+  "kernel_release": "7.3.5-arch1-1",
+  "kernel_sysname": "Linux",
+  "kernel_version": "#1 SMP PREEMPT_DYNAMIC Tue, 17 Nov 2026 22:28:33 +0000",
+  "load_average": [
+    1.619140625,
+    1.29736328125,
+    1.072265625
+  ],
+  "note": "live snapshot only; no clean, delete, kill, fix, update, reboot or install was performed",
+  "psutil_available": true,
+  "ram": {
+    "available": 7316443136,
+    "free": 765313024,
+    "percent": 56.2,
+    "total": 16721924096,
+    "used": 9405480960
+  },
+  "run_folder": "/home/nabil/agent/workspaces",
+  "swap": {
+    "free": 17170755584,
+    "percent": 0.1,
+    "total": 17179860992,
+    "used": 9105408
+  },
+  "timestamp": "2027-01-02T14:36:25.012508+07:00",
+  "top_processes_by_rss": [
+    {
+      "cmdline": "/usr/share/code/code /home/nabil/.vscode/extensions/ms-python.vscode-pylance-2026.4.1/dist/server.bundle.js --cancellationReceive=file:3f0f2fad7a98905c8d75c01fb7eb74c45e4578d176 --node-ipc --clientPro",
+      "name": "code",
+      "pid": 13608,
+      "rss_kb": 1377552
+    },
+    {
+      "cmdline": "/app/lib/firefox/firefox --name org.mozilla.firefox",
+      "name": "firefox-bin",
+      "pid": 1481,
+      "rss_kb": 970164
+    },
+    {
+      "cmdline": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --dns-result-order=ipv4first --experim",
+      "name": "code",
+      "pid": 12770,
+      "rss_kb": 893020
+    },
+    {
+      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54346 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
+      "name": "Isolated Web Co",
+      "pid": 2761,
+      "rss_kb": 749204
+    },
+    {
+      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54209 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
+      "name": "Isolated Web Co",
+      "pid": 2066,
+      "rss_kb": 746028
+    },
+    {
+      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54535 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
+      "name": "Isolated Web Co",
+      "pid": 68331,
+      "rss_kb": 717392
+    },
+    {
+      "cmdline": "/usr/share/code/code --type=renderer --crashpad-handler-pid=12612 --enable-crash-reporter=61deed3e-f733-4a7a-8c8d-559d18b9df5a,no_channel --user-data-dir=/home/nabil/.config/Code --standard-schemes=vs",
+      "name": "code",
+      "pid": 12694,
+      "rss_kb": 625856
+    },
+    {
+      "cmdline": "/usr/bin/plasmashell --no-respawn",
+      "name": "plasmashell",
+      "pid": 909,
+      "rss_kb": 575080
+    },
+    {
+      "cmdline": "/usr/lib/kf6/baloo_file",
+      "name": "baloo_file",
+      "pid": 1348,
+      "rss_kb": 557232
+    },
+    {
+      "cmdline": "/usr/share/code/code --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=12612 --enable-crash-reporter=61deed3e-f733-4a7a-8c8d-559d18b9df5a,no",
+      "name": "code",
+      "pid": 12627,
+      "rss_kb": 468716
+    },
+    {
+      "cmdline": "/usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xwayland-initfd 11 --xwayland-init-display :1 --xwayland-xauthority /run/user/1000/xauth",
+      "name": "kwin_wayland",
+      "pid": 899,
+      "rss_kb": 464776
+    },
+    {
+      "cmdline": "/usr/bin/systemsettings",
+      "name": "systemsettings",
+      "pid": 29813,
+      "rss_kb": 454188
+    },
+    {
+      "cmdline": "/usr/bin/kcmshell6 kcm_bluetooth",
+      "name": "kcmshell6",
+      "pid": 38657,
+      "rss_kb": 388752
+    },
+    {
+      "cmdline": "/home/nabil/.local/bin/muse-bin-1.5.5-R11585.1 serve --per-run-startup-input /home/nabil/.local/share/muse/runtime/muse/attach/run-944c56e803816d3d/startup-944c56e803816d3d.input --per-run-startup-dig",
+      "name": "muse-bin-1.5.5-R11585.1",
+      "pid": 5345,
+      "rss_kb": 330200
+    },
+    {
+      "cmdline": "/usr/bin/jellyfin --webdir=/usr/share/jellyfin/web --ffmpeg=/usr/lib/jellyfin-ffmpeg/ffmpeg",
+      "name": "jellyfin",
+      "pid": 3016,
+      "rss_kb": 318304
+    }
+  ],
+  "uptime_seconds": 5296
+}

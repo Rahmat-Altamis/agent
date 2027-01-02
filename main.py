@@ -1,4 +1,5 @@
 import subprocess
+from pathlib import Path
 import json
 import json
 import sqlite3
@@ -15,7 +16,7 @@ from openrouter import OpenRouter
 from provider import chat
 from provider import aicalling
 from provider import provkeycheck
-
+agentmd = Path("agent.md").read_text(encoding="utf-8")
 orchestra = json.load(open("json/model.json"))
 m1 = orchestra["m1"]
 m2 = orchestra["m2"]
@@ -38,7 +39,7 @@ modelllm = provider()
 
 def convename(prompt):
     provkeycheck()
-    prompt = f"make a 3 word conversation name from {prompt} return in a string"
+    prompt = f"make a 3 word conversation name from {prompt} return in a string with style response of {agentmd}"
 
     responseais = aicalling(prompt, prfmodel)
     return responseais.choices[0].message.content
@@ -68,7 +69,7 @@ def responseais(ussrtext):
     trees = subprocess.run(f"cd {ussrpath} && ls -l", shell=True, capture_output=True, text=True)
     
 
-    prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees.stdout}"
+    prompt = f"{ussrtext} always response in a json like in the {template} everything is in json formed and no text output of it heres the explanation: response= explain what you make which would be read by the human, codetobeinputted= if user wants to make a project fill this with the code to make, codetype= in the code to be inputted what type of langguage do you write? input in more string if you make more than 1 make it like 'langguage one, langguage two', codename= well the name of the code you wrote, so it would be saved as is!, codemany= how many code you write? for making things easyer in database later, terminalyorno= type 0 if no and 5 if yes, you dentt get the response rightaway but will be sent in next messages, terminaloptional= the command for the terminal, for a directory heres the folder that you gonna work with {trees.stdout} with style response of {agentmd}"
     provkeycheck()
     response = aicalling(prompt, prfmodel)
     loadser = response.choices[0].message.content
@@ -164,7 +165,7 @@ def yolo1(ussr):
             stdin = slog["stdin"]
 
             provkeycheck()
-            prmpt = f"install the library from the {ussr} list,response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format"
+            prmpt = f"install the library from the {ussr} list,response in the same format as {logssssss} with the error in previous run in {stout} and then {ster}, {rtrn}, {stdin} response always in json format "
 
             response = aicalling(prmpt, m1)
 
@@ -625,7 +626,7 @@ def trueagent(prompt, images, dbname, dkname = None):
         rtrt= sendimahes(images)
     provkeycheck()
     prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
-    response = aicalling(prompt, prfmodel)
+    response = aicalling(prmpt, prfmodel)
     ser = response.choices[0].message.content
 
     dt = json.loads(ser)
@@ -709,13 +710,9 @@ def trueagent(prompt, images, dbname, dkname = None):
     if search is not None:
         answer = ask_with_search(search)
     
-    prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null"
+    prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null, MAKE An explanation dont give a real data give a paragraph of what you done dont give every variable or be detailed just response in a paragraph of what you done with style response of {agentmd} return in a string"
 
-    ronse = modelllm.chat.send(
-            model= prfmodel,
-            messages=[{"role": "user", "content": prmpt2}],
-            max_tokens= tokebnsss
-        )
+    ronse = aicalling(prmpt2, prfmodel)
 
 
     tokenansin = ronse.usage.prompt_tokens

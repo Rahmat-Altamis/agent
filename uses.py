@@ -106,19 +106,19 @@ def sesssions(prompt, images, dbname, dbtk,):
 
 
     elif dbname is None:
-        global ns
-        ns = dbsession("1.db")
+        global nt
+        nt = dbsession("1.db")
 
-        write = sqlite3.connect(f"{ns}")
+        write = sqlite3.connect(f"{nt}")
         edit = write.cursor()
 
         edit.execute("""CREATE TABLE IF NOT EXISTS messages (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         sender TEXT NOT NULL, content TEXT NOT NULL)""")
-        global tkns
-        tkns = dbtksessionsss("1a.db")
+        global tknsa
+        tknsa = dbtksessionsss("1a.db")
 
-        wrte = sqlite3.connect(f"{tkns}")
+        wrte = sqlite3.connect(f"{tknsa}")
         edt = wrte.cursor()
 
         edt.execute("""CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
@@ -139,7 +139,7 @@ def sesssions(prompt, images, dbname, dbtk,):
     tksm(tokenin, tokencomp, tokentt)
 
     if dbname is None and dbtk is None:
-        return rspnse, ns, tkns
+        return rspnse, nt, tknsa
 
     else:
         return rspnse 
@@ -165,56 +165,72 @@ def clear(dbname, dbtkname):
     rttrn="CLEANED!"
     return rttrn
 
+def sesssions1(prompt, dbname, dbtk):
+    global write, wrte, ns, tkns
 
-def sesssions1(prompt, dbname, dbtk,):
-    global write, wrte, ns,tkns
-#    cevname = json.load(open("json/convename.json"))
-#    n = 1
-#    convoname = cevname(["names"][n])
-#    rspnssssss = tokenvalid()
-#    if rspnssssss == 0:
-#        return("token in valid") 
+    rspnssssss = tokenvalid()
+    if rspnssssss == 0:
+        return "token in valid"
 
-    if dbname is None:
-        global ns
-        ns = dbsession("1.db")
+    if dbname is not None:
+        ns = dbname
+        tkns = dbtk
 
-        write = sqlite3.connect(f"{ns}")
+        write = sqlite3.connect(ns)
+        wrte = sqlite3.connect(tkns)
+
+    else:
+        nt = dbsession("1.db")
+        tknsa = dbtksessionsss("1a.db")
+
+        write = sqlite3.connect(nt)
+        wrte = sqlite3.connect(tknsa)
+
         edit = write.cursor()
+        edit.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                sender TEXT NOT NULL,
+                content TEXT NOT NULL
+            )
+        """)
 
-        edit.execute("""CREATE TABLE IF NOT EXISTS messages (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        sender TEXT NOT NULL, content TEXT NOT NULL)""")
-        global tkns
-        tkns = dbtksessionsss("1a.db")
-
-        wrte = sqlite3.connect(f"{tkns}")
         edt = wrte.cursor()
-
-        edt.execute("""CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT,           tokenin TEXT NOT NULL, tokencomp TEXT NOT NULL,
-                        tokentt TEXT NOT NULL)""")
+        edt.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tokenin TEXT NOT NULL,
+                tokencomp TEXT NOT NULL,
+                tokentt TEXT NOT NULL
+            )
+        """)
 
     def tksm(tokenin, tokencomp, tokentt):
-        wrte.execute("INSERT INTO messages (tokenin, tokencomp, tokentt) VALUES (?, ?, ?)",(tokenin, tokencomp, tokentt))
+        wrte.execute("""
+            INSERT INTO messages (tokenin, tokencomp, tokentt)
+            VALUES (?, ?, ?)
+        """, (tokenin, tokencomp, tokentt))
         wrte.commit()
-    
 
     def sm(sender, content):
-        write.execute("INSERT INTO messages (sender, content) VALUES (?, ?)",(sender, content))
-        wrte.commit()
+        write.execute("""
+            INSERT INTO messages (sender, content)
+            VALUES (?, ?)
+        """, (sender, content))
+        write.commit()
 
     sm("user", prompt)
-    rspnse, tokenin, tokencomp,tokentt = main.yolo2(prompt)
-    sm("AI", rspnse)
 
+    rspnse, tokenin, tokencomp, tokentt = yolo2(prompt)
+
+    sm("AI", rspnse)
     tksm(tokenin, tokencomp, tokentt)
 
     if dbname is None and dbtk is None:
-        return rspnse, ns, tkns,
+        return rspnse, nt, tknsa
 
-    else:
-        return rspnse 
-    
+    return rspnse
+
 
 
 def clear(dbname, dbtkname):

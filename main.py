@@ -11,7 +11,7 @@ import requests
 import requests
 import base64
 from openai import OpenAI
-from openrouter import openrouter
+from openrouter import OpenRouter
 from provider import chat
 from provider import aicalling
 from provider import provkeycheck

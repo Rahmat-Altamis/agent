@@ -16,6 +16,8 @@ from openrouter import OpenRouter
 from provider import chat
 from provider import aicalling
 from provider import provkeycheck
+from provider import aicallingimage
+from uses import cleanjson
 agentmd = Path("agent.md").read_text(encoding="utf-8")
 orchestra = json.load(open("json/model.json"))
 m1 = orchestra["m1"]
@@ -109,9 +111,10 @@ def responseais(ussrtext):
                     
             with open("json/logses.json", "w", encoding="utf-8") as logses:
                                 json.dump(loadser, logses, indent=4)
-                     
-            return rspnse, tokenin, tokencomp,tokentt
 
+            cleanjson()       
+            return rspnse, tokenin, tokencomp,tokentt
+    cleanjson()
     return rspnse, tokenin, tokencomp,tokentt
 
 
@@ -149,7 +152,7 @@ def sendimahes(image):
 
     result = response.json()
     rtrt = (result["choices"][0]["message"]["content"])
-
+    cleanjson()
     return rtrt
 
 def yolo1(ussr):
@@ -217,7 +220,7 @@ def yolo1(ussr):
                                 json.dump(ldser, logses, indent=4)
             if crnt == 5:
                 break
-
+    cleanjson()
     return rspnse, tokenin, tokencomp,tokentt
 
 def yolo3(ussr):
@@ -285,7 +288,7 @@ def yolo3(ussr):
                                 json.dump(ldser, logses, indent=4)
             if crnt == 5:
                 break
-
+    cleanjson()
     return rspnse, tokenin, tokencomp,tokentt
 
 def yolo2(ussr):
@@ -352,7 +355,7 @@ def yolo2(ussr):
                                 json.dump(ldser, logses, indent=4)
             if crnt == 5:
                 break
-
+    cleanjson()
     return rspnse, tokenin, tokencomp,tokentt
 
 def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
@@ -384,6 +387,7 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                    
            
     if crnt1 == 5:
+        cleanjson()
         return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
                         
            
@@ -414,10 +418,10 @@ def agentnst(yl1, jb1, client, mdl1, tokebnsss, home, yolologsbake):
                                
                     with open(yolologsbake, "w", encoding="utf-8") as logses:
                                            json.dump(ldser, logses, indent=4)
-                                
+                cleanjson()        
                 return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
             
-            
+    cleanjson()
     return rspnse1, tokenin1, tokencomp1,tokentt1, hlogs1, trmnl1, lgs1, crnt1, ctbi1, cdnm1
 
 
@@ -623,7 +627,7 @@ def trueagent(prompt, images, dbname, dkname = None):
 
     rtrt = ""
     if images is not None:
-        rtrt= sendimahes(images)
+        rtrt= aicallingimage(images)
     provkeycheck()
     prmpt = f"{prompt} {rtrt} always response in a json string with template from {violin} with a context of {context} "
     response = aicalling(prmpt, prfmodel)
@@ -710,7 +714,7 @@ def trueagent(prompt, images, dbname, dkname = None):
     if search is not None:
         answer = ask_with_search(search)
     
-    prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null, MAKE An explanation dont give a real data give a paragraph of what you done dont give every variable or be detailed just response in a paragraph of what you done with style response of {agentmd} return in a string"
+    prmpt2 = f"{rspnse2}(worker 2){rspnse3}(terminal){rspnse1}(worker 2) {hlogs1}{trmnl1}{lgs1}{ctbi1}{cdnm1} from worker one, {hlogs2}{trmnl2}{lgs2}{ctbi2}{cdnm2} from worker 2 {hlogs2}{trmnl2}{lgs2} from terminal, {answer} web search if not null, MAKE An explanation dont give a real data give a paragraph of what you done dont give every variable or be detailed just response in a paragraph of what you done,return in a string"
 
     ronse = aicalling(prmpt2, prfmodel)
 

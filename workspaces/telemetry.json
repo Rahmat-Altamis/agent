@@ -1,135 +1,331 @@
 {
-  "disk_boot": {
-    "free": 893779968,
-    "path": "/boot",
-    "percent": 16.6,
-    "total": 1071624192,
-    "used": 177844224
+  "timestamp_ms": 1798885048039,
+  "timestamp_epoch_seconds": 1798885048.0393827,
+  "timestamp_iso8601_utc": "2027-01-02T10:17:28.414292+00:00",
+  "uptime": {
+    "boot_time_epoch_seconds": 1798870089.0,
+    "uptime_seconds": 14959.039382696152
   },
-  "disk_boot_error": null,
-  "disk_root": {
-    "free": 8094535680,
-    "path": "/",
-    "percent": 96.6,
-    "total": 249845608448,
-    "used": 228985081856
+  "uptime_seconds": 14959.039382696152,
+  "load_average": {
+    "1m": 0.92578125,
+    "5m": 0.755859375,
+    "15m": 0.5029296875
   },
-  "kernel_release": "7.3.5-arch1-1",
-  "kernel_sysname": "Linux",
-  "kernel_version": "#1 SMP PREEMPT_DYNAMIC Tue, 17 Nov 2026 22:28:33 +0000",
-  "load_average": [
-    1.619140625,
-    1.29736328125,
-    1.072265625
-  ],
-  "note": "live snapshot only; no clean, delete, kill, fix, update, reboot or install was performed",
-  "psutil_available": true,
-  "ram": {
-    "available": 7316443136,
-    "free": 765313024,
-    "percent": 56.2,
-    "total": 16721924096,
-    "used": 9405480960
+  "cpu": {
+    "percent": 2.5,
+    "percent_percpu": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "times_percent": {
+      "user": 0.0,
+      "nice": 0.0,
+      "system": 0.0,
+      "idle": 78.0,
+      "iowait": 0.0,
+      "irq": 0.0,
+      "softirq": 0.0,
+      "steal": 0.0,
+      "guest": 0.0,
+      "guest_nice": 0.0
+    },
+    "count_logical": 8,
+    "count_physical": 4
   },
-  "run_folder": "/home/nabil/agent/workspaces",
+  "memory": {
+    "total_bytes": 16721924096,
+    "available_bytes": 6705725440,
+    "percent": 59.9,
+    "used_bytes": 10016198656,
+    "free_bytes": 2420953088,
+    "active_bytes": 6793912320,
+    "inactive_bytes": 5086908416,
+    "buffers_bytes": 148152320,
+    "cached_bytes": 4759543808,
+    "shared_bytes": 139800576,
+    "slab_bytes": 619089920
+  },
   "swap": {
-    "free": 17170755584,
-    "percent": 0.1,
-    "total": 17179860992,
-    "used": 9105408
+    "total_bytes": 17179860992,
+    "used_bytes": 2533404672,
+    "free_bytes": 14646456320,
+    "percent": 14.7,
+    "sin_bytes": 347099136,
+    "sout_bytes": 2843631616
   },
-  "timestamp": "2027-01-02T14:36:25.012508+07:00",
+  "disk": {
+    "/": {
+      "mountpoint": "/",
+      "total_bytes": 249845608448,
+      "used_bytes": 228707684352,
+      "free_bytes": 8371933184,
+      "percent": 96.5
+    },
+    "/boot": {
+      "mountpoint": "/boot",
+      "total_bytes": 1071624192,
+      "used_bytes": 177844224,
+      "free_bytes": 893779968,
+      "percent": 16.6
+    }
+  },
   "top_processes_by_rss": [
     {
-      "cmdline": "/usr/share/code/code /home/nabil/.vscode/extensions/ms-python.vscode-pylance-2026.4.1/dist/server.bundle.js --cancellationReceive=file:3f0f2fad7a98905c8d75c01fb7eb74c45e4578d176 --node-ipc --clientPro",
-      "name": "code",
-      "pid": 13608,
-      "rss_kb": 1377552
-    },
-    {
-      "cmdline": "/app/lib/firefox/firefox --name org.mozilla.firefox",
-      "name": "firefox-bin",
       "pid": 1481,
-      "rss_kb": 970164
+      "name": "firefox-bin",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 930914304,
+      "vms_bytes": 13989564416
     },
     {
-      "cmdline": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --dns-result-order=ipv4first --experim",
-      "name": "code",
-      "pid": 12770,
-      "rss_kb": 893020
-    },
-    {
-      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54346 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
-      "name": "Isolated Web Co",
-      "pid": 2761,
-      "rss_kb": 749204
-    },
-    {
-      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54209 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
-      "name": "Isolated Web Co",
       "pid": 2066,
-      "rss_kb": 746028
-    },
-    {
-      "cmdline": "/app/lib/firefox/firefox-bin -contentproc -isForBrowser -prefsHandle 0:54535 -prefMapHandle 1:313891 -jsInitHandle 2:161360 -parentBuildID 20261218144139 -sandboxReporter 3 -ipcHandle 4 -initialChanne",
       "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 833478656,
+      "vms_bytes": 17353560064
+    },
+    {
+      "pid": 13608,
+      "name": "code",
+      "exe": "/usr/share/code/code",
+      "rss_bytes": 812908544,
+      "vms_bytes": 1562875891712
+    },
+    {
+      "pid": 2761,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 764166144,
+      "vms_bytes": 8522989568
+    },
+    {
       "pid": 68331,
-      "rss_kb": 717392
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 660254720,
+      "vms_bytes": 8067543040
     },
     {
-      "cmdline": "/usr/share/code/code --type=renderer --crashpad-handler-pid=12612 --enable-crash-reporter=61deed3e-f733-4a7a-8c8d-559d18b9df5a,no_channel --user-data-dir=/home/nabil/.config/Code --standard-schemes=vs",
+      "pid": 12770,
       "name": "code",
+      "exe": "/usr/share/code/code",
+      "rss_bytes": 640909312,
+      "vms_bytes": 1557372002304
+    },
+    {
+      "pid": 212843,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 530972672,
+      "vms_bytes": 3744501760
+    },
+    {
+      "pid": 85771,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 528056320,
+      "vms_bytes": 3445055488
+    },
+    {
       "pid": 12694,
-      "rss_kb": 625856
-    },
-    {
-      "cmdline": "/usr/bin/plasmashell --no-respawn",
-      "name": "plasmashell",
-      "pid": 909,
-      "rss_kb": 575080
-    },
-    {
-      "cmdline": "/usr/lib/kf6/baloo_file",
-      "name": "baloo_file",
-      "pid": 1348,
-      "rss_kb": 557232
-    },
-    {
-      "cmdline": "/usr/share/code/code --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=12612 --enable-crash-reporter=61deed3e-f733-4a7a-8c8d-559d18b9df5a,no",
       "name": "code",
-      "pid": 12627,
-      "rss_kb": 468716
+      "exe": "/usr/share/code/code",
+      "rss_bytes": 515956736,
+      "vms_bytes": 1558944313344
     },
     {
-      "cmdline": "/usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xwayland-initfd 11 --xwayland-init-display :1 --xwayland-xauthority /run/user/1000/xauth",
-      "name": "kwin_wayland",
+      "pid": 909,
+      "name": "plasmashell",
+      "exe": "/usr/bin/plasmashell",
+      "rss_bytes": 478724096,
+      "vms_bytes": 2037501952
+    },
+    {
       "pid": 899,
-      "rss_kb": 464776
+      "name": "kwin_wayland",
+      "exe": "/usr/bin/kwin_wayland",
+      "rss_bytes": 405913600,
+      "vms_bytes": 2134593536
     },
     {
-      "cmdline": "/usr/bin/systemsettings",
-      "name": "systemsettings",
-      "pid": 29813,
-      "rss_kb": 454188
+      "pid": 81073,
+      "name": "spectacle",
+      "exe": "/usr/bin/spectacle",
+      "rss_bytes": 382668800,
+      "vms_bytes": 1625956352
     },
     {
-      "cmdline": "/usr/bin/kcmshell6 kcm_bluetooth",
-      "name": "kcmshell6",
-      "pid": 38657,
-      "rss_kb": 388752
+      "pid": 144381,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 378691584,
+      "vms_bytes": 3360923648
     },
     {
-      "cmdline": "/home/nabil/.local/bin/muse-bin-1.5.5-R11585.1 serve --per-run-startup-input /home/nabil/.local/share/muse/runtime/muse/attach/run-944c56e803816d3d/startup-944c56e803816d3d.input --per-run-startup-dig",
-      "name": "muse-bin-1.5.5-R11585.1",
+      "pid": 207579,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 339681280,
+      "vms_bytes": 3437416448
+    },
+    {
       "pid": 5345,
-      "rss_kb": 330200
+      "name": "muse-bin-1.5.5-R11585.1",
+      "exe": "/home/nabil/.local/bin/muse-bin-1.5.5-R11585.1",
+      "rss_bytes": 322424832,
+      "vms_bytes": 1721942016
     },
     {
-      "cmdline": "/usr/bin/jellyfin --webdir=/usr/share/jellyfin/web --ffmpeg=/usr/lib/jellyfin-ffmpeg/ffmpeg",
-      "name": "jellyfin",
-      "pid": 3016,
-      "rss_kb": 318304
+      "pid": 12627,
+      "name": "code",
+      "exe": "/usr/share/code/code",
+      "rss_bytes": 272867328,
+      "vms_bytes": 52580507648
+    },
+    {
+      "pid": 93958,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 265179136,
+      "vms_bytes": 3073224704
+    },
+    {
+      "pid": 29813,
+      "name": "systemsettings",
+      "exe": "/usr/bin/systemsettings",
+      "rss_bytes": 258232320,
+      "vms_bytes": 1511235584
+    },
+    {
+      "pid": 5261,
+      "name": "muse-bin-1.5.5-R11585.1",
+      "exe": "/home/nabil/.local/bin/muse-bin-1.5.5-R11585.1",
+      "rss_bytes": 254918656,
+      "vms_bytes": 1708584960
+    },
+    {
+      "pid": 75326,
+      "name": "Isolated Web Co",
+      "exe": "/app/lib/firefox/firefox-bin",
+      "rss_bytes": 230285312,
+      "vms_bytes": 3053989888
     }
   ],
-  "uptime_seconds": 5296
+  "groups_rss": {
+    "VS Code/Code": {
+      "rss_bytes": 2696318976,
+      "count": 17,
+      "pids": [
+        12592,
+        12595,
+        12596,
+        12598,
+        12627,
+        12633,
+        12666,
+        12694,
+        12729,
+        12750,
+        12770,
+        12817,
+        13168,
+        13169,
+        16532,
+        17604,
+        58657
+      ]
+    },
+    "Firefox": {
+      "rss_bytes": 7736692736,
+      "count": 32,
+      "pids": [
+        1481,
+        1501,
+        1798,
+        1832,
+        1840,
+        1912,
+        2041,
+        2049,
+        2066,
+        2479,
+        2761,
+        12024,
+        68331,
+        68511,
+        75326,
+        81509,
+        85771,
+        93615,
+        93958,
+        98445,
+        144381,
+        207579,
+        212843,
+        212914,
+        212971,
+        212977,
+        213202,
+        213259,
+        213398,
+        213732,
+        213909,
+        214416
+      ]
+    },
+    "Pylance": {
+      "rss_bytes": 818806784,
+      "count": 2,
+      "pids": [
+        13608,
+        214665
+      ]
+    },
+    "KDE Plasma": {
+      "rss_bytes": 478724096,
+      "count": 1,
+      "pids": [
+        909
+      ]
+    },
+    "KWin": {
+      "rss_bytes": 420589568,
+      "count": 2,
+      "pids": [
+        891,
+        899
+      ]
+    },
+    "Baloo": {
+      "rss_bytes": 159625216,
+      "count": 2,
+      "pids": [
+        1348,
+        1478
+      ]
+    }
+  },
+  "groups_rss_bytes": {
+    "VS Code/Code": 2696318976,
+    "Firefox": 7736692736,
+    "Pylance": 818806784,
+    "KDE Plasma": 478724096,
+    "KWin": 420589568,
+    "Baloo": 159625216
+  },
+  "units": {
+    "timestamp_ms": "ms since epoch",
+    "timestamp_epoch_seconds and boot_time_epoch_seconds and uptime_seconds": "seconds",
+    "memory swap disk and rss/vms fields ending _bytes": "bytes",
+    "percent fields": "percent 0-100",
+    "load_average": "1m 5m 15m load average",
+    "cpu percent fields": "percent 0-100"
+  }
 }

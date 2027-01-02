@@ -1,8 +1,10 @@
 from openrouter import OpenRouter
 import requests
+import mimetypes
 import os
 import json
 from openai import OpenAI
+import base64
 
 servicekey = json.load(open("json/key.json"))
 provdier = servicekey["provider"]
@@ -91,3 +93,42 @@ def aicalling(prompt, modelsss):
                     max_tokens= tokebness
                 )
         return response
+
+
+def aicallingimage(image):
+    m = mimetypes.guess_type(image)[0] or image
+
+    with open(image, "rb") as f:
+        imagedt = base64.b64encode(f.read()).decode("utf-8")
+
+    provkeycheck()
+    if provdier == "fireworks":
+        py = {
+            "model": "accounts/fireworks/models/kimi-k3p1-pro",
+            "prompt": "describe this image in detailed format",
+            "images": [f"data:{m};base64,{imagedt}"]
+            }
+        headers = {
+            "content-type": "application/json",
+            "Authorization": f"Bearer {key}"
+        }
+        response = requests.post("https://api.fireworks.ai/v1/images/generations", json=py, headers=headers)
+        response.raise_for_status()
+        result = response.json()
+        return result
+    elif provdier == "openrouter" == "hcai":
+        response = requests.post(
+            url=urllllll,
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "moonshotai/kimi-k3.2-flash",
+                "prompt": "describe this image in detailed format",
+                "images": [f"data:{m};base64,{imagedt}"],
+            },
+        )
+        response.raise_for_status()
+        result = response.json()
+        return result["choices"][0]["message"]["content"]
